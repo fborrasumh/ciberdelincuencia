@@ -38,6 +38,7 @@ async def reply(prov, system, user, info):
 
 async def axe(h, etiqueta):
     if not AXE: return
+    await h.page.wait_for_timeout(600)   # que termine la transición de pantalla: axe mide colores a mitad del fundido
     await h.page.add_script_tag(path=AXE)
     r = await h.page.evaluate("axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}).then(r=>r.violations.map(v=>v.id+': '+v.nodes.length+' · '+v.nodes.slice(0,2).map(n=>n.target.join(' ')).join(' | ')))")
     chk(r == [], f'axe sin infracciones AA · {etiqueta} {r if r else ""}')
@@ -132,14 +133,16 @@ async def main():
         nev = await p.evaluate('S.M.ev.length'); await p.reload(); await p.wait_for_timeout(600)
         chk(await p.evaluate('S.M.ev.length') == nev and await p.evaluate('S.caso.fb.crit.length') == 8, 'recargar conserva la práctica y el feedback')
         # ── profesorado ──
-        await p.evaluate('go(5)'); await p.click('#btnProfEj'); await h.esp('S.prof.files.length===40')
+        await p.evaluate('go(5)'); chk(not await p.is_visible('#profPanel'), 'el panel del profesorado pide contraseña antes de mostrar nada')
+        await p.fill('#pw1', 'secreto-2027'); await p.fill('#pw2', 'secreto-2027'); await p.click('#btnPwCrea'); await h.esp('!!PROF'); await p.click('[data-tab=anal]')
+        await p.click('#btnProfEj'); await h.esp("S.prof.files.length===40 && document.querySelector('#profInfo').textContent.includes('SIMULADOS')")
         t = await p.inner_text('#profTabla'); chk('SIMULADOS' in await p.inner_text('#profInfo'), 'los datos simulados se declaran como tales')
         A2 = await p.evaluate("NU.analitica(S.prof.files, ITEMS).items")
         chk('discrimina_poco' in A2['u3-2']['avisos'] and any(a.startswith('distractor_') for a in A2['u5-2']['avisos']), 'la analítica detecta el ítem al azar (u3-2) y el distractor que nadie elige (u5-2)')
         await axe(h, 'profesorado')
         await p.set_input_files('#impAlu', [str(OUT / 'anon.json'), str(OUT / 'anon.json'), str(OUT / 'copia.json')]); await p.wait_for_timeout(500)
         chk(await p.evaluate('S.prof.files.length') == 1 and not await p.evaluate('S.prof.demo'), 'importar: 1 válido, el repetido y la copia se rechazan (y se retiran los simulados)')
-        await h.descarga('#btnXml', str(OUT / 'b.xml')); x = ET.parse(str(OUT / 'b.xml')).getroot()
+        await p.click('[data-tab=banco]'); await h.descarga('#btnXml', str(OUT / 'b.xml')); x = ET.parse(str(OUT / 'b.xml')).getroot()
         chk(len(x.findall("question[@type='multichoice']")) == 36 and len(x.findall("question[@type='category']")) == 9, 'Moodle XML válido: 36 preguntas en 9 categorías')
         await h.descarga('#btnGift', str(OUT / 'b.gift')); chk((OUT / 'b.gift').read_text().count('::u') == 36, 'GIFT con 36 preguntas')
         await h.descarga('#btnCsvBanco', str(OUT / 'b.csv')); raw = (OUT / 'b.csv').read_bytes(); chk(raw.startswith(b'\xef\xbb\xbf') and len(list(csv.reader(io.StringIO(raw.decode('utf-8-sig')), delimiter=';'))) == 37, 'CSV del banco con BOM y ;')
@@ -159,7 +162,7 @@ async def main():
         await p.keyboard.press('Escape')
         chk(h.errors == [], f'sin errores de página {h.errors[:2]}')
         await p.evaluate('go(0)'); await h.shot(str(OUT / 'portada.png'), full=False)
-        for st in [1, 2, 3, 4, 5]: await p.evaluate(f'go({st})'); await h.shot(str(OUT / f'pantalla{st}.png'))
+        for st in [1, 2, 3, 4, 5, 6]: await p.evaluate(f'go({st})'); await h.shot(str(OUT / f'pantalla{st}.png'))
     # ── teclado ──
     async with Harness(IDX, reply) as h:
         p = h.page; await p.focus('#btnStart'); await p.keyboard.press('Enter'); await h.esp('step===1')
@@ -182,8 +185,8 @@ async def main():
     # ── móvil sin desborde, en los tres idiomas ──
     async with Harness(IDX, reply) as h:
         for l in ['es', 'en', 'pt']:
-            for st in range(6):
-                acc = f"setLang('{l}'); aplicaEjemploCaso(); S.sim=null; go({st}); if({st}===2){{document.getElementById('btnSimNuevo').click();}} if({st}===5){{document.getElementById('btnProfEj').click();}}"
+            for st in range(7):
+                acc = f"setLang('{l}'); aplicaEjemploCaso(); S.sim=null; go({st}); if({st}===2){{document.getElementById('btnSimNuevo').click();}} if({st}===5){{PROF=PROF0(); PTAB='anal'; go(5); document.getElementById('btnProfEj').click();}}"
                 chk(not await h.desborde_movil(acc), f'móvil 390 px sin desborde · {l} · pantalla {st}')
     print(f'\n{ok} comprobaciones superadas')
 

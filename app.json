@@ -26,6 +26,8 @@
     "curriculum.js",
     "nucleo.js",
     "ejemplos.js",
+    "i18n_eval.js",
+    "evaluacion.js",
     "app.js"
   ],
   "i18n": {
@@ -63,9 +65,9 @@
     "cat": "doc",
     "icon": "ti-shield-lock",
     "sub_es": "Práctica adaptativa, simulacro y caso práctico de Cibercrimen y Ciberseguridad (UMH 8059)",
-    "desc_es": "Sistema de aprendizaje de la asignatura construido a partir de su Guía Docente: 36 preguntas por unidad con práctica de recuperación espaciada y ruta adaptativa explicable, simulacro con la fórmula de corrección exacta del examen y entrenamiento de la decisión de responder o dejar en blanco. Laboratorio del caso práctico con feedback de la IA según los criterios literales de la guía (citas del propio texto verificadas por código, sin notas) y preguntas de defensa oral. Panel del profesorado con analítica de ítems y exportación a Moodle XML y GIFT. Funciona sin clave y sin conexión salvo la IA; en español, inglés y portugués.",
+    "desc_es": "Sistema de aprendizaje de la asignatura construido a partir de su Guía Docente: 36 preguntas por unidad con práctica de recuperación espaciada y ruta adaptativa explicable, simulacro con la fórmula de corrección exacta del examen y entrenamiento de la decisión de responder o dejar en blanco. Laboratorio del caso práctico con feedback de la IA según los criterios literales de la guía (citas del propio texto verificadas por código, sin notas) y preguntas de defensa oral. Evaluación con convocatoria por código y fichero nominal del alumno; panel del profesorado protegido con contraseña (datos cifrados en el navegador) que corrige en lote, puntúa el caso con rúbrica y exporta notas e informes, con analítica de ítems y exportación a Moodle XML y GIFT. Funciona sin clave y sin conexión salvo la IA; en español, inglés y portugués.",
     "sub_en": "Adaptive practice, mock exam and case study for Cybercrime and Cybersecurity (UMH 8059)",
-    "desc_en": "Course learning system built from its syllabus: 36 questions by unit with spaced retrieval practice and an explainable adaptive route, a mock exam with the exact exam scoring formula and training on when to answer or leave blank. Case-study lab with AI feedback against the syllabus' literal criteria (quotes from the student's own text verified by code, no grades) and oral-defence questions. Teacher panel with item analytics and export to Moodle XML and GIFT. Works without a key and offline except for the AI; in Spanish, English and Portuguese.",
+    "desc_en": "Course learning system built from its syllabus: 36 questions by unit with spaced retrieval practice and an explainable adaptive route, a mock exam with the exact exam scoring formula and training on when to answer or leave blank. Case-study lab with AI feedback against the syllabus' literal criteria (quotes from the student's own text verified by code, no grades) and oral-defence questions. Assessment with an exam-session code and a named student file; password-protected teacher panel (data encrypted in the browser) that marks in batch, scores the case with a rubric and exports grades and reports, with item analytics and export to Moodle XML and GIFT. Works without a key and offline except for the AI; in Spanish, English and Portuguese.",
     "tit_es": "Grado en Seguridad Pública y Privada · Criminología",
     "comp_es": "Cibercrimen · Ciberseguridad · Criminología · Práctica de recuperación · Evaluación formativa",
     "tit_en": "Degree in Public and Private Security · Criminology",

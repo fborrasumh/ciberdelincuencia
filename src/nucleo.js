@@ -121,6 +121,61 @@ const NU = (() => {
     }
     return {est: est.length, items: res};
   }
+  /* ── Evaluación: convocatoria (el código lleva toda la configuración, sin servidor), examen por alumno y corrección en lote ── */
+  const CONV_RX = /^(\d{1,2})-([2-6])-([0-9A-F]{1,3})-([01])-([0-9A-Z]{3,8})$/;
+  function codigoConv({N, k, units, rev, seed}) { const m = units.reduce((s, u) => s | (1 << (u - 1)), 0); return `${N}-${k}-${m.toString(16).toUpperCase()}-${rev ? 1 : 0}-${String(seed).toUpperCase()}`; }
+  function parseConv(code) {
+    const m = CONV_RX.exec(String(code || '').trim().toUpperCase()); if (!m) return null;
+    const mask = parseInt(m[3], 16), N = +m[1]; if (!mask || mask > 0x1FF || N < 1) return null;
+    const units = []; for (let u = 1; u <= 9; u++) if ((mask >> (u - 1)) & 1) units.push(u);
+    return {N, k: +m[2], units, rev: m[4] === '1', seed: m[5], codigo: m[0]};
+  }
+  /* mismas preguntas para todo el alumnado de la convocatoria; el orden es distinto para cada persona (clave = su identidad normalizada) */
+  function examenIds(items, conf, clave) {
+    const pool = items.filter(it => conf.units.includes(it.u)), sel = eligeSimulacro(pool, conf.N, conf.seed);
+    return baraja(sel.length, conf.seed + '|' + clave).map(i => sel[i].id);
+  }
+  /* corrige un fichero de evaluación: resp = [{i, o|null, cf, ms, fl}] frente al banco; lo que no está en el banco se cuenta aparte */
+  function corrigeEval(f, items, k) {
+    const bi = {}, ri = {}; items.forEach(it => { bi[it.id] = it; }); (f.resp || []).forEach(r => { ri[r.i] = r; });
+    const filas = [], resp = []; let desconocidas = 0;
+    for (const id of (f.ids || [])) {
+      const it = bi[id]; if (!it) { desconocidas++; continue; }
+      const r = ri[id] || {}, o = r.o == null ? null : +r.o;
+      filas.push({id, u: it.u, o, c: it.c, ok: o != null && o === it.c, cf: o == null ? 'blanco' : (r.cf || ''), ms: +r.ms || 0, fl: !!r.fl}); resp.push({c: it.c, o});
+    }
+    return {...corrigeSimulacro(resp, k), filas, desconocidas};
+  }
+  /* coincidencia de errores entre dos estudiantes: cola de la binomial con p = 1/3 (hay 3 distractores). Señal para revisar, no prueba. */
+  function colaBinomial(n, m, p) { let tot = 0, c = 1; for (let j = 0; j <= n; j++) { if (j > 0) c = c * (n - j + 1) / j; if (j >= m) tot += c * Math.pow(p, j) * Math.pow(1 - p, n - j); } return tot; }
+  function similitud(alumnos, {minIguales = 5, alfa = 0.0005} = {}) {   // alumnos: [{key, ans: {id: {o, ok}}}]
+    const out = [];
+    for (let a = 0; a < alumnos.length; a++) for (let b = a + 1; b < alumnos.length; b++) {
+      let n = 0, m = 0; const A = alumnos[a].ans, B = alumnos[b].ans;
+      for (const id in A) { const x = A[id], y = B[id]; if (!y || x.o == null || y.o == null || x.ok || y.ok) continue; n++; if (x.o === y.o) m++; }
+      if (m >= minIguales) { const p = colaBinomial(n, m, 1 / 3); if (p < alfa) out.push({a: alumnos[a].key, b: alumnos[b].key, n, m, p}); }
+    }
+    return out.sort((x, y) => x.p - y.p);
+  }
+  /* nota del caso por rúbrica: media ponderada de los criterios puntuados (0-10); la guía no da pesos, por defecto todos iguales */
+  function notaCaso(rub, pesos = {}) {
+    let s = 0, w = 0; for (const id in (rub || {})) { const v = rub[id]; if (v == null || v === '' || isNaN(+v)) continue; const p = pesos[id] != null ? +pesos[id] : 1; s += p * Math.min(10, Math.max(0, +v)); w += p; }
+    return w > 0 ? Math.round(s / w * 100) / 100 : null;
+  }
+  function estadistica(notas) {
+    const v = notas.filter(x => x != null && !isNaN(x)).sort((a, b) => a - b), n = v.length; if (!n) return {n: 0, hist: new Array(10).fill(0)};
+    const media = v.reduce((s, x) => s + x, 0) / n, mediana = n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2, hist = new Array(10).fill(0);
+    v.forEach(x => { hist[Math.min(9, Math.max(0, Math.floor(x)))]++; });
+    return {n, media, mediana, desv: Math.sqrt(v.reduce((s, x) => s + (x - media) ** 2, 0) / n), aprobados: v.filter(x => x >= 5).length / n, min: v[0], max: v[n - 1], hist};
+  }
+  /* avisos sobre el propio fichero (solo orientan al profesorado): demasiado rápido, o siempre la misma opción */
+  function avisosEval(res, tiempoMs) {
+    const av = [], ans = res.filas.filter(f => f.o != null);
+    if (ans.length >= 5 && tiempoMs > 0 && tiempoMs / ans.length < 3000) av.push('rapido');
+    if (ans.length >= 8 && new Set(ans.map(f => f.o)).size === 1) av.push('patron');
+    if (res.desconocidas) av.push('desconocidas');
+    return av;
+  }
   /* aviso de redacción comprobable por código: la opción correcta es claramente la más larga (pista involuntaria) */
   function correctaMasLarga(o, c) { const L = o.map(x => x.length), m = Math.max(...L.filter((_, j) => j !== c)); return L[c] > 1.3 * m && L[c] - m >= 15; }
   /* ── Exportación del banco ── */
@@ -156,6 +211,6 @@ const NU = (() => {
   /* el feedback no puede poner notas: se detecta por código (patrón 2) */
   const NOTAS_RX = /\b\d{1,2}(?:[.,]\d+)?\s?(?:\/\s?10|sobre\s+10|out\s+of\s+10|em\s+10|puntos|points|pontos)\b|\b\d{1,3}\s?%|\b(?:aprobad[oa]|suspens[oa]|sobresaliente|notable|matr[ií]cula de honor|pass(?:ed)?|fail(?:ed)?|aprovad[oa]|reprovad[oa])\b/i;
   const tieneNota = s => NOTAS_RX.test(String(s || ''));
-  return {sigm, logit, notaTest, valorContestar, umbralContestar, notaContinua, B, TAU, INTERVALO, DOMINADA, OBJETIVO, nuevoModelo, dif, thetaEf, dominio, probAcierto, registra, siguiente, calibracion, mulberry32, hashStr, baraja, eligeSimulacro, corrigeSimulacro, analitica, correctaMasLarga, aGift, aMoodleXml, bibliografia, tieneNota, DIA};
+  return {sigm, logit, notaTest, valorContestar, umbralContestar, notaContinua, B, TAU, INTERVALO, DOMINADA, OBJETIVO, nuevoModelo, dif, thetaEf, dominio, probAcierto, registra, siguiente, calibracion, mulberry32, hashStr, baraja, eligeSimulacro, corrigeSimulacro, codigoConv, parseConv, examenIds, corrigeEval, similitud, colaBinomial, notaCaso, estadistica, avisosEval, analitica, correctaMasLarga, aGift, aMoodleXml, bibliografia, tieneNota, DIA};
 })();
 if (typeof module !== 'undefined') module.exports = NU;

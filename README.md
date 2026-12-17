@@ -20,9 +20,28 @@ Sistema de aprendizaje de la asignatura **8059 Cibercrimen y Ciberseguridad** (3
 - **Ensayo de la defensa oral.** La IA formula preguntas ancladas a frases literales del trabajo (verificadas) y comenta las respuestas del estudiante, sin calificación.
 - **Preguntas desde los apuntes.** La IA propone preguntas a partir de un fragmento de apuntes; el código descarta las que no traen una cita literal de los apuntes, las que tienen opciones repetidas o una respuesta mal indicada, y avisa si la correcta es claramente la más larga o si aparecen cifras ajenas a los apuntes.
 - **Progreso:** dominio por unidad, repasos pendientes, calibración de la seguridad (¿acierta más cuando dice estar seguro?) y resultados de aprendizaje medibles propuestos para cada unidad.
+- **Evaluación con entrega al profesorado.** El profesorado crea una *convocatoria* en su panel (nº de preguntas, unidades, opciones por pregunta, si el alumnado ve la corrección) y obtiene un **código** y un **enlace** (`?conv=CÓDIGO`) que lo lleva todo dentro: no hace falta servidor. Con ese código el alumno escribe su nombre, hace la prueba (mismas preguntas para todos, orden distinto para cada persona; paleta de preguntas, marcar para revisar, seguridad opcional, atajos de teclado, revisión final, reanuda si se cierra la pestaña, sin límite de tiempo) y obtiene un fichero **con su nombre**: `evaluacion_Apellidos_Nombre_CÓDIGO.json`. Opcionalmente adjunta su caso práctico.
+- **Panel del profesorado con contraseña.** La primera vez se crea una contraseña (mínimo 8 caracteres); desde ese momento lo que se carga en el panel (nombres, respuestas, notas) se guarda **cifrado con AES-GCM** (clave derivada con PBKDF2, 250 000 iteraciones) en el navegador, el panel se bloquea solo a los 10 minutos sin actividad y hay espera tras tres intentos fallidos. Se arrastran **todos los ficheros de golpe** (o una carpeta) y el panel: corrige con la fórmula de la guía, detecta repetidos y ficheros modificados después de generarse (sello SHA-256), muestra resumen e histograma, permite buscar, filtrar y ordenar, y abre cada entrega para ver las respuestas y puntuar el caso con una **rúbrica de los ocho criterios de la guía** (pesos editables; la guía no los da) o fijar la nota a mano. La nota final se calcula con la regla de la guía (70 % test + 30 % caso, mínimo 5 en el test). Exporta **CSV de notas** e **informes individuales en un ZIP de Word**. Opcional con IA: borradores de comentarios del caso para toda la tanda (el código verifica las citas y quita las notas; el nombre del alumno se enmascara; el profesorado decide). Señala entregas con coincidencia de errores inusual entre parejas (cola binomial; es una señal, no una prueba) y respuestas anormalmente rápidas.
 - **Panel del profesorado:** reúne los ficheros anónimos del alumnado y calcula, por pregunta, el índice de dificultad, la discriminación (correlación punto-biserial ítem-resto) y el uso de cada distractor, con avisos para revisar. Exporta el banco a **Moodle XML** (una categoría por unidad y la misma penalización que la guía), **GIFT** y CSV.
 - **Ejemplos sin clave:** un caso práctico ficticio con comentarios precalculados (en los tres idiomas) y datos simulados para probar el panel del profesorado, declarados como simulados.
 - Descargas en Word (escrito en el propio navegador, sin librerías externas), copia de seguridad en JSON y fichero de respuestas anónimas.
+
+## Evaluación: qué contiene el fichero del alumno y qué no garantiza
+
+**Fichero de evaluación** (`ciberdelincuencia/evaluacion/1`), nominal, que el alumno entrega al profesorado:
+
+| Campo | Contenido |
+|---|---|
+| `alumno` | Apellidos, nombre, grupo e identificador (los dos últimos opcionales) |
+| `conv.codigo` | Código de la convocatoria (nº de preguntas, opciones, unidades, sorteo) |
+| `ids`, `resp[]` | Preguntas en el orden de esa persona; opción elegida (orden original), seguridad declarada, ms dedicados y si la marcó |
+| `ini`, `fin`, `ms` | Marcas de tiempo de inicio y entrega y tiempo total |
+| `caso` | Título y texto del caso práctico, solo si el alumno lo adjunta |
+| `sello` | SHA-256 del resto del fichero |
+
+El alumno acepta antes de empezar que el fichero lleva su nombre y se lo entregará solo al profesorado. **Hay datos personales**: el profesorado es responsable de su tratamiento (RGPD) y conviene informar al alumnado de la finalidad y el plazo de conservación.
+
+**Lo que esto no es:** una app de un solo HTML no tiene servidor, así que no puede impedir que alguien mire el código del banco, ni probar quién hizo realmente la prueba, ni conservar las entregas en un sitio central. El sello detecta cambios accidentales o torpes, pero quien conozca el formato puede recalcularlo; la contraseña protege los datos del panel en ese navegador, no sustituye a un sistema con servidor. **Es adecuado para evaluación formativa o de bajo riesgo; para una prueba con consecuencias usa Moodle** (el panel exporta el banco en Moodle XML y GIFT). Si se olvida la contraseña no hay recuperación: se borra el panel y se vuelven a cargar los ficheros (guarda los CSV de notas fuera del navegador).
 
 ## Cómo se usa la IA
 
@@ -53,7 +72,7 @@ No contiene nombres, textos, claves ni fechas absolutas.
 - El dominio estimado es una señal para orientar el repaso, no una predicción de la nota. **No se ha medido** que la app mejore el rendimiento: las técnicas en que se basa (práctica de recuperación, espaciado, intercalado) tienen respaldo general en la literatura, pero el efecto de esta herramienta concreta está por evaluar.
 - Los comentarios de la IA al caso práctico son orientativos y pueden equivocarse; la calificación es siempre del profesorado. El recuento de citas reconoce formatos de autor-año habituales; otros estilos pueden no detectarse.
 - El número de opciones por pregunta del examen real no consta en la guía: la app usa 4 por defecto y es editable.
-- Probado con IA simulada (incluidas respuestas que inventan citas y ponen notas) en Chromium; no se ha probado con claves reales de los tres proveedores.
+- Probado con IA simulada (incluidas respuestas que inventan citas y ponen notas) en Chromium; no se ha probado con claves reales de los tres proveedores. La evaluación y el panel con contraseña se han probado de extremo a extremo (varios alumnos, fichero manipulado, duplicados, cifrado en reposo, bloqueo, teclado, axe WCAG 2.2 AA y móvil en es/en/pt); no se ha probado en Safari ni Firefox, ni con un grupo real.
 - Investigar con los datos (publicar resultados) exige aprobación previa del comité de ética de investigación, consentimiento informado y cumplimiento del RGPD; la app produce el dataset, no la evidencia.
 
 ## Análisis de la guía docente (resumen)

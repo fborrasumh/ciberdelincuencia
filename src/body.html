@@ -14,7 +14,7 @@
     <p class="eyebrow" data-i18n="hero.eyebrow">Cibercrimen y Ciberseguridad · 8059 · Grado en Seguridad Pública y Privada · Universidad Miguel Hernández de Elche</p>
     <h1 data-i18n="hero.h1">Aprende cibercrimen <em>practicando, no releyendo</em></h1>
     <p class="lede" data-i18n="hero.lede">Preguntas por unidad que se adaptan a lo que ya dominas, un simulacro con la fórmula exacta del examen y un laboratorio para preparar el caso práctico y su defensa oral. La práctica funciona sin clave de IA y sin conexión.</p>
-    <div class="actions"><button class="btn btn-primary btn-big" id="btnStart" type="button"><svg class="i"><use href="#i-play"/></svg><span data-i18n="s.empezar">Empezar a practicar</span></button><button class="btn btn-ghost btn-big" id="btnEjemplo" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="s.ejemplo">Ver un caso práctico de ejemplo</span></button><button class="btn btn-ghost btn-big" id="btnProf" type="button"><svg class="i"><use href="#i-users"/></svg><span data-i18n="s.prof">Soy profesor/a</span></button></div>
+    <div class="actions"><button class="btn btn-primary btn-big" id="btnStart" type="button"><svg class="i"><use href="#i-play"/></svg><span data-i18n="s.empezar">Empezar a practicar</span></button><button class="btn btn-ghost btn-big" id="btnEjemplo" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="s.ejemplo">Ver un caso práctico de ejemplo</span></button><button class="btn btn-ghost btn-big" id="btnEval" type="button"><svg class="i"><use href="#i-quiz"/></svg><span data-i18n="s.evalbtn">Hacer una evaluación</span></button><button class="btn btn-ghost btn-big" id="btnProf" type="button"><svg class="i"><use href="#i-users"/></svg><span data-i18n="s.prof">Soy profesor/a</span></button></div>
     <p class="fa-inicio" id="inicioProj"></p>
     <div class="fa-autores"><span class="fa-autores-cap" data-i18n="Realizada entre">Realizada entre</span>
       <div class="fa-autor"><span class="fa-av" style="--c:#E4572E">FB</span><div><b>Fernando Borrás Rocher</b><small>Universidad Miguel Hernández de Elche</small><a class="fa-orcid" href="https://orcid.org/0000-0002-5519-4573" target="_blank" rel="noopener">ORCID 0000-0002-5519-4573</a></div></div><span class="fa-x">×</span>
@@ -90,17 +90,56 @@
     <div class="actions"><button class="btn btn-primary" id="btnAnon" type="button" disabled><svg class="i"><use href="#i-download"/></svg><span data-i18n="Descargar mis respuestas anónimas">Descargar mis respuestas anónimas</span></button></div></div>
 </section>
 
-<!-- 5 · PROFESORADO (fuera del recorrido) -->
+<!-- 5 · PROFESORADO (fuera del recorrido): panel con contraseña -->
 <section class="screen" data-step="5">
-  <header class="sh" style="--c:#C98200"><div class="sh-ico"><svg class="i"><use href="#i-users"/></svg></div><div><p class="sh-step" data-i18n="Profesorado">Profesorado</p><h2 data-i18n="Panel del profesorado">Panel del profesorado</h2><p class="sh-lede" data-i18n="s.prof.lede">Reúne los ficheros anónimos que te entregue el alumnado y verás cómo funciona cada pregunta. El panel propone revisiones; decides tú. Todo se calcula en este navegador.</p></div></header>
-  <div class="card"><h3 data-i18n="Ficheros del alumnado">Ficheros del alumnado</h3>
-    <div class="actions" style="margin-top:0"><input type="file" id="impAlu" accept=".json,application/json" multiple class="fa-vh"><label class="btn btn-primary" for="impAlu"><svg class="i"><use href="#i-upload"/></svg><span data-i18n="Añadir ficheros">Añadir ficheros</span></label><button class="btn btn-ghost" id="btnProfEj" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="Probar con datos simulados">Probar con datos simulados</span></button><button class="btn btn-ghost" id="btnProfLimpia" type="button"><svg class="i"><use href="#i-trash"/></svg><span data-i18n="Quitar todos">Quitar todos</span></button></div>
-    <p class="help" id="profInfo" role="status"></p></div>
-  <div class="card" id="profTabla"></div>
-  <div class="card"><h3 data-i18n="Exportar el banco de preguntas">Exportar el banco de preguntas</h3><p class="help" data-i18n="s.exp.help">Para importarlo en Moodle (XML con una categoría por unidad y la misma penalización que la guía) o en otras plataformas (GIFT). Todas las preguntas están pendientes de revisión por el profesorado de la asignatura.</p>
-    <div class="grid2"><div class="field"><label for="expLang" data-i18n="Idioma">Idioma</label><select id="expLang"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div><div class="field"><label for="expK" data-i18n="Opciones por pregunta en el examen real">Opciones por pregunta en el examen real</label><input type="number" id="expK" min="2" max="6" value="4"></div></div>
-    <div class="actions"><button class="btn btn-ghost" id="btnXml" type="button">Moodle XML</button><button class="btn btn-ghost" id="btnGift" type="button">GIFT</button><button class="btn btn-ghost" id="btnCsvBanco" type="button">CSV</button></div></div>
-  <div class="card" id="profGuia"></div>
+  <header class="sh" style="--c:#C98200"><div class="sh-ico"><svg class="i"><use href="#i-users"/></svg></div><div><p class="sh-step" data-i18n="Profesorado">Profesorado</p><h2 data-i18n="Panel del profesorado">Panel del profesorado</h2><p class="sh-lede" data-i18n="s.prof.lede2">Convoca evaluaciones, corrige en lote los ficheros que te entregue el alumnado y revisa cómo funciona cada pregunta. El panel propone; decides tú. Todo se calcula en este navegador y se guarda cifrado con tu contraseña.</p></div></header>
+  <div class="card" id="profLock"></div>
+  <div id="profPanel" hidden>
+    <div class="card"><div class="fa-prof-bar"><div class="fa-tabs" id="profTabs" role="group" aria-label="Secciones del panel" data-i18n-attr="aria-label:s.tabs.aria"></div><button class="btn btn-ghost btn-sm" id="btnBloquear" type="button"><svg class="i"><use href="#i-key"/></svg><span data-i18n="Bloquear el panel">Bloquear el panel</span></button></div></div>
+    <div data-pane="lote">
+      <div class="card"><h3 data-i18n="Ficheros de evaluación del alumnado">Ficheros de evaluación del alumnado</h3>
+        <p class="help" data-i18n="s.lote.help">Cada estudiante te entrega un fichero con su nombre (evaluacion_apellidos_nombre_….json). Arrástralos todos a la vez, elígelos o selecciona la carpeta entera: el panel los corrige con la fórmula de la guía, comprueba el sello de cada fichero y detecta entregas repetidas.</p>
+        <div class="fa-dz" id="dz" tabindex="0" role="button"><svg class="i"><use href="#i-upload"/></svg><b data-i18n="s.dz.t">Suelta aquí los ficheros .json</b><span data-i18n="s.dz.s">o pulsa para elegirlos</span></div>
+        <input type="file" id="impEval" accept=".json,application/json" multiple class="fa-vh" tabindex="-1" aria-hidden="true"><input type="file" id="impEvalDir" webkitdirectory multiple class="fa-vh" tabindex="-1" aria-hidden="true">
+        <div class="actions"><button class="btn btn-ghost btn-sm" id="btnEvalDir" type="button"><svg class="i"><use href="#i-upload"/></svg><span data-i18n="Elegir una carpeta">Elegir una carpeta</span></button><button class="btn btn-ghost btn-sm" id="btnEvalEj" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="Probar con una clase simulada">Probar con una clase simulada</span></button></div>
+        <ul class="fa-log" id="evalLog" aria-live="polite" tabindex="0"></ul></div>
+      <div class="card" id="evalStats"></div>
+      <div class="card"><h3 data-i18n="Entregas">Entregas</h3>
+        <div class="fa-filtros"><div class="field"><label for="evalQ" data-i18n="Buscar por nombre">Buscar por nombre</label><input type="text" id="evalQ" autocomplete="off"></div><div class="field"><label for="evalF" data-i18n="Mostrar">Mostrar</label><select id="evalF"></select></div><div class="field"><label for="evalC" data-i18n="Convocatoria">Convocatoria</label><select id="evalC"></select></div></div>
+        <div id="evalTabla"></div>
+        <div class="actions"><button class="btn btn-primary" id="btnEvalCsv" type="button"><svg class="i"><use href="#i-download"/></svg><span data-i18n="Notas en CSV">Notas en CSV</span></button><button class="btn btn-word" id="btnEvalZip" type="button"><svg class="i"><use href="#i-doc"/></svg><span data-i18n="Informes individuales (ZIP)">Informes individuales (ZIP)</span></button><button class="btn btn-ghost" id="btnEvalIA" type="button"><svg class="i"><use href="#i-sparkles"/></svg><span data-i18n="Borradores de comentarios con IA">Borradores de comentarios con IA</span></button><button class="btn btn-ghost" id="btnEvalLimpia" type="button"><svg class="i"><use href="#i-trash"/></svg><span data-i18n="Quitar todas las entregas">Quitar todas las entregas</span></button></div><p class="help" id="evalEstado" role="status"></p></div>
+      <div class="card" id="evalSim"></div>
+    </div>
+    <div data-pane="conv" hidden>
+      <div class="card"><h3 data-i18n="Nueva convocatoria">Nueva convocatoria</h3>
+        <p class="help" data-i18n="s.conv.help">La convocatoria se resume en un código que das al alumnado (o en un enlace). Con el mismo código todos reciben las mismas preguntas, en distinto orden para cada persona. No hace falta servidor.</p>
+        <div class="grid2"><div class="field"><label for="convTit" data-i18n="Nombre de la convocatoria (solo para ti)">Nombre de la convocatoria (solo para ti)</label><input type="text" id="convTit" autocomplete="off" placeholder="Parcial de enero, grupo A" data-i18n-attr="placeholder:s.conv.ph"></div>
+        <div class="field"><label for="convN" data-i18n="Número de preguntas">Número de preguntas</label><input type="number" id="convN" min="1" max="36" value="18"></div></div>
+        <h4 class="fa-h3" id="convUT" data-i18n="Unidades que entran">Unidades que entran</h4><div class="fa-tabs" id="convU" role="group" aria-labelledby="convUT"></div>
+        <div class="grid2" style="margin-top:12px"><div class="field"><label for="convK" data-i18n="Opciones por pregunta (para la fórmula)">Opciones por pregunta (para la fórmula)</label><input type="number" id="convK" min="2" max="6" value="4"><p class="help" data-i18n="s.conv.k">El banco tiene 4 opciones por pregunta; cámbialo solo si quieres otra penalización.</p></div>
+        <div class="field"><label class="fa-chk" style="margin-top:28px"><input type="checkbox" id="convRev"> <span data-i18n="Mostrar la corrección al alumnado al terminar">Mostrar la corrección al alumnado al terminar</span></label><p class="help" data-i18n="s.conv.rev">Si lo desmarcas, el alumno solo recibe un comprobante y la nota la das tú.</p></div></div>
+        <div id="convOut"></div></div>
+      <div class="card" id="convLista"></div>
+    </div>
+    <div data-pane="anal" hidden>
+      <div class="card"><h3 data-i18n="Ficheros anónimos de práctica">Ficheros anónimos de práctica</h3>
+        <div class="actions" style="margin-top:0"><input type="file" id="impAlu" accept=".json,application/json" multiple class="fa-vh"><label class="btn btn-primary" for="impAlu"><svg class="i"><use href="#i-upload"/></svg><span data-i18n="Añadir ficheros">Añadir ficheros</span></label><button class="btn btn-ghost" id="btnProfEj" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="Probar con datos simulados">Probar con datos simulados</span></button><button class="btn btn-ghost" id="btnProfLimpia" type="button"><svg class="i"><use href="#i-trash"/></svg><span data-i18n="Quitar todos">Quitar todos</span></button></div>
+        <p class="help" id="profInfo" role="status"></p></div>
+      <div class="card" id="profTabla"></div>
+    </div>
+    <div data-pane="banco" hidden>
+      <div class="card"><h3 data-i18n="Exportar el banco de preguntas">Exportar el banco de preguntas</h3><p class="help" data-i18n="s.exp.help">Para importarlo en Moodle (XML con una categoría por unidad y la misma penalización que la guía) o en otras plataformas (GIFT). Todas las preguntas están pendientes de revisión por el profesorado de la asignatura.</p>
+        <div class="grid2"><div class="field"><label for="expLang" data-i18n="Idioma">Idioma</label><select id="expLang"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div><div class="field"><label for="expK" data-i18n="Opciones por pregunta en el examen real">Opciones por pregunta en el examen real</label><input type="number" id="expK" min="2" max="6" value="4"></div></div>
+        <div class="actions"><button class="btn btn-ghost" id="btnXml" type="button">Moodle XML</button><button class="btn btn-ghost" id="btnGift" type="button">GIFT</button><button class="btn btn-ghost" id="btnCsvBanco" type="button">CSV</button></div></div>
+      <div class="card" id="profGuia"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · EVALUACIÓN del alumnado (fuera del recorrido) -->
+<section class="screen" data-step="6">
+  <header class="sh" style="--c:#6B4FD8"><div class="sh-ico"><svg class="i"><use href="#i-quiz"/></svg></div><div><p class="sh-step" data-i18n="Evaluación">Evaluación</p><h2 data-i18n="Evaluación con entrega al profesorado">Evaluación con entrega al profesorado</h2><p class="sh-lede" data-i18n="s.eval.lede">Haz la prueba que ha convocado tu profesorado con su código. Al terminar se genera un fichero con tu nombre que le entregas. No hay límite de tiempo y puedes dejar preguntas en blanco.</p></div></header>
+  <div id="evalApp"></div>
 </section>
 </main>
 
@@ -115,5 +154,6 @@
   <div class="actions"><button class="btn btn-ghost btn-sm" id="btnModelos" type="button" data-i18n="Ver los modelos de mi clave">Ver los modelos de mi clave</button></div>
   <p class="help" id="iaEstado" data-i18n="f.ia.ayuda">La clave se guarda solo en este navegador y se envía únicamente a tu proveedor. Cada persona usa la suya y paga su propio uso. Elige un modelo económico: este uso no necesita el más potente.</p></div></div></div>
 <div class="modal" id="mEnvio" role="dialog" aria-modal="true" aria-labelledby="mEnT"><div class="modal-box"><div class="modal-head"><h2 id="mEnT" data-i18n="Esto es lo que saldría hacia tu proveedor de IA">Esto es lo que saldría hacia tu proveedor de IA</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body"><div id="envioInfo"></div><pre class="fa-pre" id="envioTxt"></pre><label class="fa-chk" style="margin:12px 0"><input type="checkbox" id="envioOk"> <span data-i18n="f.envio.chk">He revisado la muestra y confirmo que puede salir de mi ordenador.</span></label><div class="actions"><button class="btn btn-primary" id="envioSi" type="button" disabled data-i18n="s.enviar">Enviar</button><button class="btn btn-ghost" id="envioNo" type="button" data-i18n="Cancelar">Cancelar</button></div></div></div></div>
+<div class="modal" id="mAlu" role="dialog" aria-modal="true" aria-labelledby="mAluT"><div class="modal-box wide"><div class="modal-head"><h2 id="mAluT" data-i18n="Evaluar una entrega">Evaluar una entrega</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body" id="aluCuerpo"></div><div class="fa-modal-foot"><button class="btn btn-ghost" id="aluPrev" type="button"><svg class="i"><use href="#i-left"/></svg><span data-i18n="Anterior">Anterior</span></button><span class="help" id="aluPos"></span><button class="btn btn-primary" id="aluNext" type="button"><span data-i18n="Siguiente">Siguiente</span><svg class="i"><use href="#i-right"/></svg></button></div></div></div>
 <div class="modal" id="mHelp" role="dialog" aria-modal="true" aria-labelledby="mHelpT"><div class="modal-box"><div class="modal-head"><h2 id="mHelpT" data-i18n="Ayuda">Ayuda</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body"><div class="glos" id="glos"></div></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
