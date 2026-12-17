@@ -72,4 +72,31 @@ t('caso: detección de citas y referencias; el feedback no puede poner notas', (
 t('aviso de redacción: correcta más larga', () => {
   const n = ITEMS.filter(it => ['es', 'en', 'pt'].some(l => NU.correctaMasLarga(it.tx[l].slice(1, 5), it.c))).length; assert.strictEqual(n, 0, n + ' ítems con la correcta claramente más larga');
 });
+/* ── evaluación ── */
+t('convocatoria: el código lleva la configuración y se valida', () => {
+  const conf = {N: 18, k: 4, units: [1, 2, 9], rev: true, seed: 'k7q2'}, c = NU.codigoConv(conf), p = NU.parseConv(' ' + c.toLowerCase() + ' ');
+  assert.deepStrictEqual([p.N, p.k, p.units.join(), p.rev, p.seed], [18, 4, '1,2,9', true, 'K7Q2']);
+  for (const mal of ['', 'hola', '18-4-0-1-ABCD', '18-1-1FF-1-ABCD', '0-4-1FF-1-ABCD', '18-4-3FF-1-ABCD']) assert.strictEqual(NU.parseConv(mal), null, mal);
+});
+t('examen: mismas preguntas para todos, orden distinto por persona y reproducible', () => {
+  const conf = NU.parseConv('12-4-1FF-0-SEMI'), a = NU.examenIds(ITEMS, conf, 'ana garcia'), b = NU.examenIds(ITEMS, conf, 'luis perez');
+  assert.strictEqual(a.length, 12); assert.deepStrictEqual([...a].sort(), [...b].sort()); assert.notDeepStrictEqual(a, b); assert.deepStrictEqual(a, NU.examenIds(ITEMS, conf, 'ana garcia'));
+  const sub = NU.examenIds(ITEMS, NU.parseConv('8-4-5-0-SEMI'), 'x'); assert.ok(sub.every(id => ['1', '3'].includes(id.split('-')[0].slice(1)))); assert.strictEqual(sub.length, 8);
+});
+t('corrección en lote: fórmula de la guía, blancos y preguntas desconocidas', () => {
+  const ids = ITEMS.slice(0, 4).map(i => i.id), f = {ids: [...ids, 'zz-9'], resp: [{i: ids[0], o: ITEMS[0].c}, {i: ids[1], o: (ITEMS[1].c + 1) % 4}, {i: ids[2], o: null}]};
+  const r = NU.corrigeEval(f, ITEMS, 4); assert.deepStrictEqual([r.c, r.i, r.b, r.n, r.desconocidas], [1, 1, 2, 4, 1]); close(r.nota, ((1 - 0.25) / 4) * 10);
+});
+t('similitud de errores: detecta la copia y no las parejas independientes', () => {
+  const R = NU.mulberry32(7), mk = (key, ref) => { const ans = {}; ITEMS.forEach(it => { const mal = [0, 1, 2, 3].filter(j => j !== it.c); ans[it.id] = {o: mal[Math.floor(R() * 3)], ok: false}; if (ref) ans[it.id] = {...ref[it.id]}; }); return {key, ans}; };
+  const A = mk('A'), B = mk('B', A.ans), C = mk('C'), D = mk('D'), r = NU.similitud([A, B, C, D]);
+  assert.strictEqual(r.length, 1); assert.deepStrictEqual([r[0].a, r[0].b], ['A', 'B']); assert.ok(r[0].p < 1e-6);
+  close(NU.colaBinomial(3, 0, 1 / 3), 1);
+});
+t('nota del caso por rúbrica, estadística y avisos', () => {
+  close(NU.notaCaso({C1: 8, C2: 6, C3: ''}), 7); close(NU.notaCaso({C1: 10, C2: 0}, {C1: 3, C2: 1}), 7.5); assert.strictEqual(NU.notaCaso({}), null); assert.strictEqual(NU.notaCaso({C1: 99}), 10);
+  const e = NU.estadistica([2, 4, 6, 8, 10, null]); assert.deepStrictEqual([e.n, e.media, e.mediana, e.aprobados, e.hist[9], e.hist[2]], [5, 6, 6, 0.6, 1, 1]);
+  const res = {filas: Array.from({length: 9}, (_, i) => ({o: 2, ok: false})), desconocidas: 0}; assert.strictEqual(NU.avisosEval(res, 9 * 2000).join(), 'rapido,patron');
+});
+
 console.log(`\n${ok} pruebas superadas`);

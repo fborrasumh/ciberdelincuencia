@@ -1,8 +1,8 @@
 /* ══ CiberdelincuencIA · interfaz. Lógica pura en nucleo.js (NU); currículo en curriculum.js. ══ */
 const STEPS = ['Inicio', 'Practicar', 'Simulacro', 'Caso práctico', 'Progreso'];
-const HUBS = ['Profesorado'];
+const HUBS = ['Profesorado', 'Evaluación'];
 const NAV = [['Empezar a practicar', 'La práctica no necesita clave de IA.'], ['Siguiente: simulacro', 'Responde, indica tu seguridad y sigue con la siguiente.'], ['Siguiente: caso práctico', 'Corrige el simulacro para ver tu nota con la fórmula de la guía.'], ['Siguiente: progreso', 'Si aún no tienes tu caso, prueba con el ejemplo.'], ['Volver al inicio', 'Tu progreso se guarda en este navegador.']];
-const RENDER = {0: pintaInicio, 1: pintaPractica, 2: pintaSimulacro, 3: pintaCaso, 4: pintaProgreso, 5: pintaProf};
+const RENDER = {0: pintaInicio, 1: pintaPractica, 2: pintaSimulacro, 3: pintaCaso, 4: pintaProgreso, 5: pintaProf, 6: pintaEval};
 const GLOS = [
   ['¿Qué es?', 'El sistema de práctica de la asignatura 8059 Cibercrimen y Ciberseguridad (UMH), construido a partir de su Guía Docente 2026-2027. No sustituye a las clases, a la bibliografía ni a la corrección del profesorado.'],
   ['Las preguntas', 'Hay 36 preguntas propias (4 por unidad), redactadas para esta app y pendientes de revisión por el profesorado de la asignatura. No son preguntas de examen. Si detectas un error, coméntalo en clase.'],
@@ -13,6 +13,7 @@ const GLOS = [
   ['Privacidad', 'Todo se guarda en este navegador. Solo sale hacia tu proveedor de IA el texto que tú decides enviar (caso práctico, respuestas de defensa o apuntes), con correos, teléfonos y DNI enmascarados, y antes del primer envío ves la muestra. La práctica y el simulacro no envían nada.'],
   ['Tu clave de IA', 'Solo hace falta para el caso práctico y para crear preguntas desde tus apuntes. Funciona con OpenAI, Google Gemini o Anthropic Claude; la clave se guarda solo en este navegador y cada persona paga su propio uso.'],
   ['Investigar con la app', 'El fichero anónimo de respuestas y el panel del profesorado sirven para mejorar las preguntas. Usarlos para publicar resultados exige la aprobación previa del comité de ética de investigación de la universidad, consentimiento informado y cumplir el RGPD.'],
+  ['Evaluación y panel del profesorado', 'Con el código de una convocatoria haces la prueba y se genera un fichero con tu nombre que entregas al profesorado: contiene tus respuestas, tu seguridad y el tiempo por pregunta, y opcionalmente tu caso práctico. El profesorado entra en su panel con una contraseña, carga todos los ficheros a la vez y los corrige con la fórmula de la guía; sus datos se guardan cifrados en su navegador. Esta app no tiene servidor: sirve para evaluación formativa o de bajo riesgo; para una prueba con consecuencias, usa Moodle (el panel exporta el banco).'],
   ['Accesibilidad', 'Se puede usar entero con teclado, no hay límites de tiempo y el texto tiene alto contraste. Si encuentras una barrera, avisa al profesorado.']
 ];
 const TIPO_MOTIVO = {
@@ -24,7 +25,7 @@ const TIPO_MOTIVO = {
 };
 const CONF = [['seguro', 'Seguro'], ['dudo', 'Dudo'], ['azar', 'Lo adivino']];
 const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
-let S = {M: NU.nuevoModelo(), cur: null, filtro: [], extra: [], sim: null, caso: {tit: '', txt: '', fb: null, def: null, resp: {}, val: null, esEjemplo: false}, seud: null, prof: {files: [], demo: false}, calc: {test: null, caso: null}};
+let S = {M: NU.nuevoModelo(), cur: null, filtro: [], extra: [], sim: null, caso: {tit: '', txt: '', fb: null, def: null, resp: {}, val: null, esEjemplo: false}, seud: null, prof: {files: [], demo: false}, eva: null, calc: {test: null, caso: null}};
 let ENVIO_OK = false;
 const ahora = () => Date.now();
 const nombreU = u => { const x = UNIDADES[u - 1]; return x ? (x[LANG] || x.es) : 'U' + u; };
@@ -370,7 +371,7 @@ function pintaProgreso() {
   const cal = c.seguro.n >= 5 && c.dudo.n >= 5 ? (c.seguro.ok / c.seguro.n > c.dudo.ok / c.dudo.n ? t('Bien: aciertas más cuando dices estar seguro que cuando dudas. Tu sensación de seguridad es una buena guía en el examen.') : t('Atención: aciertas lo mismo o menos cuando dices estar seguro que cuando dudas. En el examen, no te fíes solo de tu sensación de seguridad.')) : t('Cuando tengas al menos 5 respuestas «Seguro» y 5 «Dudo», aquí verás si tu sensación de seguridad es fiable.');
   $('progCal').innerHTML = `<h3>${esc(t('¿Aciertas cuando dices estar seguro?'))}</h3><div class="table-wrap"><table><thead><tr><th>${esc(t('Seguridad'))}</th><th>${esc(t('Respuestas'))}</th><th>${esc(t('Aciertos'))}</th></tr></thead><tbody>${fila('seguro', 'Seguro')}${fila('dudo', 'Dudo')}${fila('azar', 'Lo adivino')}${fila('blanco', 'En blanco')}</tbody></table></div><p class="help">${esc(cal)}</p>`;
 }
-$('btnBackup').onclick = () => dl('ciberdelincuencia_copia.json', JSON.stringify({formato: 'ciberdelincuencia/copia/1', fecha: new Date().toISOString(), estado: {...S, gen: undefined}}, null, 1), 'application/json');
+$('btnBackup').onclick = () => dl('ciberdelincuencia_copia.json', JSON.stringify({formato: 'ciberdelincuencia/copia/1', fecha: new Date().toISOString(), estado: {...S, gen: undefined, profAuth: undefined, profSeal: undefined, eva: undefined}}, null, 1), 'application/json');
 $('impBackup').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try { const j = JSON.parse(await f.text()); if (j.formato !== 'ciberdelincuencia/copia/1' || !j.estado || !j.estado.M) throw new Error(); S = {...S, ...j.estado}; await guardaYa(); go(step); toast(t('Copia recuperada')); }
@@ -392,12 +393,12 @@ $('btnAnon').onclick = () => {
 
 /* ── 5 · profesorado ── */
 const AVISO_TXT = {muy_dificil: 'muy difícil (menos del 30 % de aciertos)', muy_facil: 'muy fácil (más del 95 % de aciertos)', discrimina_poco: 'discrimina poco (correlación con el resto < 0,2)'};
-function pintaProf() {
-  const P = S.prof, n = P.files.length;
-  $('profInfo').textContent = n ? t('{0} ficheros de estudiantes cargados ({1} respuestas).', n, P.files.reduce((s, f) => s + (f.ev || []).length, 0)) + (P.demo ? ' ' + t('Son datos SIMULADOS para probar el panel: no proceden de estudiantes reales.') : '') : t('Aún no hay ficheros. Cada estudiante los descarga en «Progreso → Descargar mis respuestas anónimas».');
+function pintaAnal() {
+  const P = S.prof, ev = evalComoEventos(), todos = [...P.files, ...ev], n = todos.length;
+  $('profInfo').textContent = n ? t('{0} ficheros de estudiantes cargados ({1} respuestas).', n, todos.reduce((s, f) => s + (f.ev || []).length, 0)) + (P.demo ? ' ' + t('Son datos SIMULADOS para probar el panel: no proceden de estudiantes reales.') : '') : t('Aún no hay ficheros. Cada estudiante los descarga en «Progreso → Descargar mis respuestas anónimas».');
   if (!n) { $('profTabla').innerHTML = `<h3>${esc(t('Analítica de las preguntas'))}</h3><p class="empty">${esc(t('Carga ficheros o prueba con datos simulados.'))}</p>`; }
   else {
-    const A = NU.analitica(P.files, ITEMS), r2 = x => x == null ? '—' : x.toLocaleString(locale(), {maximumFractionDigits: 2});
+    const A = NU.analitica(todos, ITEMS), r2 = x => x == null ? '—' : x.toLocaleString(locale(), {maximumFractionDigits: 2});
     const porU = UNIDADES.map(x => { const v = ITEMS.filter(i => i.u === x.u).map(i => A.items[i.id]).filter(a => a.n); return {u: x.u, p: v.length ? v.reduce((s, a) => s + a.p, 0) / v.length : null}; });
     $('profTabla').innerHTML = `<h3>${esc(t('Analítica de las preguntas'))}</h3><p class="help">${esc(t('Primera respuesta de cada estudiante a cada pregunta. La discriminación (correlación del ítem con el resto) solo se calcula con 5 o más respuestas y los distractores, con 10 o más. Son señales para revisar, no veredictos.'))}</p>
       <div class="fa-umed">${porU.map(x => `<span class="fa-chip ${x.p == null ? '' : x.p < 0.5 ? 'aviso' : 'ok'}">U${x.u}: ${x.p == null ? '—' : pct(x.p) + ' %'}</span>`).join(' ')}</div>
@@ -408,16 +409,14 @@ function pintaProf() {
           <td><div class="fa-dis" aria-label="${esc(t('Opciones elegidas'))}">${a.dis.map((v, j) => `<span class="${j === it.c ? 'ok' : ''}" title="${esc(x[1 + j])}"><i style="height:${Math.round(v / tot * 100)}%"></i><b>${LETRAS[j]}${j === it.c ? '✓' : ''}</b><small>${v}</small></span>`).join('')}</div></td>
           <td>${av.length ? av.map(s => `<span class="fa-chip aviso">${esc(s)}</span>`).join(' ') : '—'}</td></tr>`; }).join('')}</tbody></table></div>`;
   }
-  const notas = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
-  $('profGuia').innerHTML = `<h3>${esc(t('Qué propone revisar el análisis de la guía docente'))}</h3><ul class="fa-ul">${notas.map(k => `<li>${esc(t('guia.' + k))}</li>`).join('')}</ul>`;
 }
 $('impAlu').onchange = async e => {
   const fs = [...e.target.files]; e.target.value = ''; let ok = 0, mal = 0, rep = 0;
   if (S.prof.demo) { S.prof = {files: [], demo: false}; }
   for (const f of fs) { try { const j = JSON.parse(await f.text()); if (j.formato !== 'ciberdelincuencia/eventos/1' || !Array.isArray(j.ev)) throw 0; if (S.prof.files.some(x => x.seud === j.seud)) { rep++; continue; } S.prof.files.push({seud: String(j.seud || uid('E-')), ev: j.ev.map(x => ({i: String(x.i), u: +x.u, o: x.o == null ? null : +x.o, c: x.c ? 1 : 0, cf: String(x.cf || ''), d: +x.d || 0}))}); ok++; } catch { mal++; } }
-  await guardaYa(); pintaProf(); toast(t('{0} añadidos · {1} repetidos · {2} no válidos', ok, rep, mal), 6000);
+  await guardaYa(); pintaAnal(); toast(t('{0} añadidos · {1} repetidos · {2} no válidos', ok, rep, mal), 6000);
 };
-$('btnProfLimpia').onclick = async () => { S.prof = {files: [], demo: false}; await guardaYa(); pintaProf(); };
+$('btnProfLimpia').onclick = async () => { S.prof = {files: [], demo: false}; await guardaYa(); pintaAnal(); };
 /* datos simulados: 40 estudiantes con un modelo logístico; u3-2 se responde al azar y una opción de u5-2 no la elige nadie, para ver los avisos */
 $('btnProfEj').onclick = async () => {
   const R = NU.mulberry32(2026), gauss = () => Math.sqrt(-2 * Math.log(R() + 1e-12)) * Math.cos(2 * Math.PI * R());
@@ -429,7 +428,7 @@ $('btnProfEj').onclick = async () => {
       ev.push({i: it.id, u: it.u, o, c: ok ? 1 : 0, cf: ok ? 'seguro' : 'dudo', d: Math.floor(d / 4)}); });
     files.push({seud: 'SIM-' + String(s + 1).padStart(2, '0'), ev});
   }
-  S.prof = {files, demo: true}; await guardaYa(); pintaProf(); toast(t('Datos simulados cargados: no son de estudiantes reales'));
+  S.prof = {files, demo: true}; await guardaYa(); pintaAnal(); toast(t('Datos simulados cargados: no son de estudiantes reales'));
 };
 const expK = () => Math.min(6, Math.max(2, +$('expK').value || 4));
 $('btnXml').onclick = () => { const l = $('expLang').value; dl(`banco_8059_${l}.xml`, NU.aMoodleXml(ITEMS, l, nombreUlang(l), expK()), 'application/xml'); };
@@ -439,5 +438,6 @@ $('btnCsvBanco').onclick = () => { const l = $('expLang').value; dl(`banco_8059_
 /* ── arranque ── */
 (async () => {
   const p = await cargaEstado(); if (p) S = {...S, ...p, caso: {...S.caso, ...(p.caso || {})}, prof: {...S.prof, ...(p.prof || {})}, calc: {...S.calc, ...(p.calc || {})}};
-  iniciaUI(); if (S.caso.esEjemplo) aplicaEjemploCaso(); go(0);
+  iniciaUI(); if (S.caso.esEjemplo) aplicaEjemploCaso();
+  const qc = new URLSearchParams(location.search).get('conv'); if (qc) { evDeCodigo(qc); go(6); } else go(0);
 })();

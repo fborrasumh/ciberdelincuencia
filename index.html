@@ -437,6 +437,22 @@ details.fa-det>summary{cursor:pointer;font:700 17px var(--display);color:var(--t
 :root{--gris:#455A70}.sh-step{color:#455A70}.muted{color:#455A70}
 .toast:not(.on){visibility:hidden}
 .fa-opc.fa-blank:has(input:checked){background:var(--papel);border-color:var(--acero-claro)}
+/* ── Evaluación y panel del profesorado ── */
+[hidden]{display:none!important}
+.modal-box.wide{max-width:980px}.fa-modal-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;border-top:1px solid var(--linea-2);background:var(--papel)}
+.fa-prof-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.fa-dz{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 16px;border:2.5px dashed var(--acero-claro);border-radius:16px;background:var(--papel);cursor:pointer;text-align:center;color:var(--acero)}.fa-dz .i{width:30px;height:30px}.fa-dz b{color:var(--tinta);font:700 16px var(--display)}.fa-dz:hover,.fa-dz.on{border-color:var(--brasa);background:var(--brasa-suave)}
+.fa-log{list-style:none;margin:10px 0 0;padding:0;max-height:210px;overflow:auto;font-size:13.5px}.fa-log li{padding:4px 10px;border-radius:8px;margin:3px 0;background:var(--papel)}.fa-log li.ok{background:var(--forjado-suave);color:#0B5A4E}.fa-log li.aviso{background:#FFF1D6;color:#7A4B00}.fa-log li.mal{background:var(--brasa-suave);color:var(--aviso)}.fa-log li.tot{font-weight:700;background:var(--tinta);color:#fff}
+.fa-filtros{display:grid;grid-template-columns:2fr 1.4fr 1.4fr;gap:12px;margin-bottom:8px}@media(max-width:760px){.fa-filtros{grid-template-columns:1fr}}
+.fa-th{all:unset;cursor:pointer;font:inherit;text-transform:inherit;letter-spacing:inherit;color:inherit;min-height:24px}.fa-th:focus-visible{outline:3px solid var(--brasa);outline-offset:2px}
+.fa-hist{display:flex;gap:6px;align-items:flex-end;height:110px;margin-top:6px}.fa-hist span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}.fa-hist i{display:block;width:100%;max-width:44px;background:linear-gradient(180deg,#1F6FB2,#0E7C6B);border-radius:5px 5px 0 0;min-height:2px}.fa-hist small{font:700 11px var(--mono);color:var(--acero)}.fa-hist b{font:600 10.5px var(--mono);color:#455A70}
+.fa-pal{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.fa-pal button{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--linea);background:#fff;color:var(--acero);font:700 14px var(--mono);cursor:pointer}.fa-pal button.ans{background:var(--tinta);border-color:var(--tinta);color:#fff}.fa-pal button.blank{background:var(--papel);border-style:dashed;color:var(--tinta)}.fa-pal button.fl{box-shadow:inset 0 -5px 0 #C98200}.fa-pal button[aria-current]{outline:3px solid var(--brasa);outline-offset:2px}
+.fa-evbar-in{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.fa-evbar-in>div:first-child{flex:1 1 320px}.fa-clock{display:flex;gap:10px;align-items:center;font:700 15px var(--mono);color:var(--acero)}
+.fa-conv .field{margin-top:10px}.fa-copyrow{display:flex;gap:8px}.fa-copyrow input{flex:1;font:600 14px var(--mono)!important}
+.fa-rub{display:grid;gap:8px;margin:10px 0}.fa-rub-r{display:grid;grid-template-columns:minmax(0,2fr) minmax(120px,1.4fr) 84px;gap:10px;align-items:center;border-bottom:1px solid var(--linea-2);padding:6px 0}.fa-rub-r label{font-size:13.5px;line-height:1.35}.fa-rub-r input[type=range]{width:100%;accent-color:var(--brasa)}.fa-rub-r input[type=range].vacio{opacity:.45}.fa-rub-r input[type=number]{width:100%;padding:8px;border:1.5px solid var(--linea);border-radius:8px;font:15px var(--texto)}
+@media(max-width:620px){.fa-rub-r{grid-template-columns:1fr 84px}.fa-rub-r label{grid-column:1/-1}}
+.fa-pesos{display:flex;flex-wrap:wrap;gap:10px;padding:8px 0}.fa-pesos label{display:flex;gap:6px;align-items:center;font:700 13px var(--mono)}.fa-pesos input{width:64px;padding:6px;border:1.5px solid var(--linea);border-radius:8px}
+#aluCuerpo{max-height:68vh;overflow:auto}
 </style></head>
 <body>
 <svg style="display:none" aria-hidden="true">
@@ -508,7 +524,7 @@ details.fa-det>summary{cursor:pointer;font:700 17px var(--display);color:var(--t
     <p class="eyebrow" data-i18n="hero.eyebrow">Cibercrimen y Ciberseguridad · 8059 · Grado en Seguridad Pública y Privada · Universidad Miguel Hernández de Elche</p>
     <h1 data-i18n="hero.h1">Aprende cibercrimen <em>practicando, no releyendo</em></h1>
     <p class="lede" data-i18n="hero.lede">Preguntas por unidad que se adaptan a lo que ya dominas, un simulacro con la fórmula exacta del examen y un laboratorio para preparar el caso práctico y su defensa oral. La práctica funciona sin clave de IA y sin conexión.</p>
-    <div class="actions"><button class="btn btn-primary btn-big" id="btnStart" type="button"><svg class="i"><use href="#i-play"/></svg><span data-i18n="s.empezar">Empezar a practicar</span></button><button class="btn btn-ghost btn-big" id="btnEjemplo" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="s.ejemplo">Ver un caso práctico de ejemplo</span></button><button class="btn btn-ghost btn-big" id="btnProf" type="button"><svg class="i"><use href="#i-users"/></svg><span data-i18n="s.prof">Soy profesor/a</span></button></div>
+    <div class="actions"><button class="btn btn-primary btn-big" id="btnStart" type="button"><svg class="i"><use href="#i-play"/></svg><span data-i18n="s.empezar">Empezar a practicar</span></button><button class="btn btn-ghost btn-big" id="btnEjemplo" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="s.ejemplo">Ver un caso práctico de ejemplo</span></button><button class="btn btn-ghost btn-big" id="btnEval" type="button"><svg class="i"><use href="#i-quiz"/></svg><span data-i18n="s.evalbtn">Hacer una evaluación</span></button><button class="btn btn-ghost btn-big" id="btnProf" type="button"><svg class="i"><use href="#i-users"/></svg><span data-i18n="s.prof">Soy profesor/a</span></button></div>
     <p class="fa-inicio" id="inicioProj"></p>
     <div class="fa-autores"><span class="fa-autores-cap" data-i18n="Realizada entre">Realizada entre</span>
       <div class="fa-autor"><span class="fa-av" style="--c:#E4572E">FB</span><div><b>Fernando Borrás Rocher</b><small>Universidad Miguel Hernández de Elche</small><a class="fa-orcid" href="https://orcid.org/0000-0002-5519-4573" target="_blank" rel="noopener">ORCID 0000-0002-5519-4573</a></div></div><span class="fa-x">×</span>
@@ -584,17 +600,56 @@ details.fa-det>summary{cursor:pointer;font:700 17px var(--display);color:var(--t
     <div class="actions"><button class="btn btn-primary" id="btnAnon" type="button" disabled><svg class="i"><use href="#i-download"/></svg><span data-i18n="Descargar mis respuestas anónimas">Descargar mis respuestas anónimas</span></button></div></div>
 </section>
 
-<!-- 5 · PROFESORADO (fuera del recorrido) -->
+<!-- 5 · PROFESORADO (fuera del recorrido): panel con contraseña -->
 <section class="screen" data-step="5">
-  <header class="sh" style="--c:#C98200"><div class="sh-ico"><svg class="i"><use href="#i-users"/></svg></div><div><p class="sh-step" data-i18n="Profesorado">Profesorado</p><h2 data-i18n="Panel del profesorado">Panel del profesorado</h2><p class="sh-lede" data-i18n="s.prof.lede">Reúne los ficheros anónimos que te entregue el alumnado y verás cómo funciona cada pregunta. El panel propone revisiones; decides tú. Todo se calcula en este navegador.</p></div></header>
-  <div class="card"><h3 data-i18n="Ficheros del alumnado">Ficheros del alumnado</h3>
-    <div class="actions" style="margin-top:0"><input type="file" id="impAlu" accept=".json,application/json" multiple class="fa-vh"><label class="btn btn-primary" for="impAlu"><svg class="i"><use href="#i-upload"/></svg><span data-i18n="Añadir ficheros">Añadir ficheros</span></label><button class="btn btn-ghost" id="btnProfEj" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="Probar con datos simulados">Probar con datos simulados</span></button><button class="btn btn-ghost" id="btnProfLimpia" type="button"><svg class="i"><use href="#i-trash"/></svg><span data-i18n="Quitar todos">Quitar todos</span></button></div>
-    <p class="help" id="profInfo" role="status"></p></div>
-  <div class="card" id="profTabla"></div>
-  <div class="card"><h3 data-i18n="Exportar el banco de preguntas">Exportar el banco de preguntas</h3><p class="help" data-i18n="s.exp.help">Para importarlo en Moodle (XML con una categoría por unidad y la misma penalización que la guía) o en otras plataformas (GIFT). Todas las preguntas están pendientes de revisión por el profesorado de la asignatura.</p>
-    <div class="grid2"><div class="field"><label for="expLang" data-i18n="Idioma">Idioma</label><select id="expLang"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div><div class="field"><label for="expK" data-i18n="Opciones por pregunta en el examen real">Opciones por pregunta en el examen real</label><input type="number" id="expK" min="2" max="6" value="4"></div></div>
-    <div class="actions"><button class="btn btn-ghost" id="btnXml" type="button">Moodle XML</button><button class="btn btn-ghost" id="btnGift" type="button">GIFT</button><button class="btn btn-ghost" id="btnCsvBanco" type="button">CSV</button></div></div>
-  <div class="card" id="profGuia"></div>
+  <header class="sh" style="--c:#C98200"><div class="sh-ico"><svg class="i"><use href="#i-users"/></svg></div><div><p class="sh-step" data-i18n="Profesorado">Profesorado</p><h2 data-i18n="Panel del profesorado">Panel del profesorado</h2><p class="sh-lede" data-i18n="s.prof.lede2">Convoca evaluaciones, corrige en lote los ficheros que te entregue el alumnado y revisa cómo funciona cada pregunta. El panel propone; decides tú. Todo se calcula en este navegador y se guarda cifrado con tu contraseña.</p></div></header>
+  <div class="card" id="profLock"></div>
+  <div id="profPanel" hidden>
+    <div class="card"><div class="fa-prof-bar"><div class="fa-tabs" id="profTabs" role="group" aria-label="Secciones del panel" data-i18n-attr="aria-label:s.tabs.aria"></div><button class="btn btn-ghost btn-sm" id="btnBloquear" type="button"><svg class="i"><use href="#i-key"/></svg><span data-i18n="Bloquear el panel">Bloquear el panel</span></button></div></div>
+    <div data-pane="lote">
+      <div class="card"><h3 data-i18n="Ficheros de evaluación del alumnado">Ficheros de evaluación del alumnado</h3>
+        <p class="help" data-i18n="s.lote.help">Cada estudiante te entrega un fichero con su nombre (evaluacion_apellidos_nombre_….json). Arrástralos todos a la vez, elígelos o selecciona la carpeta entera: el panel los corrige con la fórmula de la guía, comprueba el sello de cada fichero y detecta entregas repetidas.</p>
+        <div class="fa-dz" id="dz" tabindex="0" role="button"><svg class="i"><use href="#i-upload"/></svg><b data-i18n="s.dz.t">Suelta aquí los ficheros .json</b><span data-i18n="s.dz.s">o pulsa para elegirlos</span></div>
+        <input type="file" id="impEval" accept=".json,application/json" multiple class="fa-vh" tabindex="-1" aria-hidden="true"><input type="file" id="impEvalDir" webkitdirectory multiple class="fa-vh" tabindex="-1" aria-hidden="true">
+        <div class="actions"><button class="btn btn-ghost btn-sm" id="btnEvalDir" type="button"><svg class="i"><use href="#i-upload"/></svg><span data-i18n="Elegir una carpeta">Elegir una carpeta</span></button><button class="btn btn-ghost btn-sm" id="btnEvalEj" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="Probar con una clase simulada">Probar con una clase simulada</span></button></div>
+        <ul class="fa-log" id="evalLog" aria-live="polite" tabindex="0"></ul></div>
+      <div class="card" id="evalStats"></div>
+      <div class="card"><h3 data-i18n="Entregas">Entregas</h3>
+        <div class="fa-filtros"><div class="field"><label for="evalQ" data-i18n="Buscar por nombre">Buscar por nombre</label><input type="text" id="evalQ" autocomplete="off"></div><div class="field"><label for="evalF" data-i18n="Mostrar">Mostrar</label><select id="evalF"></select></div><div class="field"><label for="evalC" data-i18n="Convocatoria">Convocatoria</label><select id="evalC"></select></div></div>
+        <div id="evalTabla"></div>
+        <div class="actions"><button class="btn btn-primary" id="btnEvalCsv" type="button"><svg class="i"><use href="#i-download"/></svg><span data-i18n="Notas en CSV">Notas en CSV</span></button><button class="btn btn-word" id="btnEvalZip" type="button"><svg class="i"><use href="#i-doc"/></svg><span data-i18n="Informes individuales (ZIP)">Informes individuales (ZIP)</span></button><button class="btn btn-ghost" id="btnEvalIA" type="button"><svg class="i"><use href="#i-sparkles"/></svg><span data-i18n="Borradores de comentarios con IA">Borradores de comentarios con IA</span></button><button class="btn btn-ghost" id="btnEvalLimpia" type="button"><svg class="i"><use href="#i-trash"/></svg><span data-i18n="Quitar todas las entregas">Quitar todas las entregas</span></button></div><p class="help" id="evalEstado" role="status"></p></div>
+      <div class="card" id="evalSim"></div>
+    </div>
+    <div data-pane="conv" hidden>
+      <div class="card"><h3 data-i18n="Nueva convocatoria">Nueva convocatoria</h3>
+        <p class="help" data-i18n="s.conv.help">La convocatoria se resume en un código que das al alumnado (o en un enlace). Con el mismo código todos reciben las mismas preguntas, en distinto orden para cada persona. No hace falta servidor.</p>
+        <div class="grid2"><div class="field"><label for="convTit" data-i18n="Nombre de la convocatoria (solo para ti)">Nombre de la convocatoria (solo para ti)</label><input type="text" id="convTit" autocomplete="off" placeholder="Parcial de enero, grupo A" data-i18n-attr="placeholder:s.conv.ph"></div>
+        <div class="field"><label for="convN" data-i18n="Número de preguntas">Número de preguntas</label><input type="number" id="convN" min="1" max="36" value="18"></div></div>
+        <h4 class="fa-h3" id="convUT" data-i18n="Unidades que entran">Unidades que entran</h4><div class="fa-tabs" id="convU" role="group" aria-labelledby="convUT"></div>
+        <div class="grid2" style="margin-top:12px"><div class="field"><label for="convK" data-i18n="Opciones por pregunta (para la fórmula)">Opciones por pregunta (para la fórmula)</label><input type="number" id="convK" min="2" max="6" value="4"><p class="help" data-i18n="s.conv.k">El banco tiene 4 opciones por pregunta; cámbialo solo si quieres otra penalización.</p></div>
+        <div class="field"><label class="fa-chk" style="margin-top:28px"><input type="checkbox" id="convRev"> <span data-i18n="Mostrar la corrección al alumnado al terminar">Mostrar la corrección al alumnado al terminar</span></label><p class="help" data-i18n="s.conv.rev">Si lo desmarcas, el alumno solo recibe un comprobante y la nota la das tú.</p></div></div>
+        <div id="convOut"></div></div>
+      <div class="card" id="convLista"></div>
+    </div>
+    <div data-pane="anal" hidden>
+      <div class="card"><h3 data-i18n="Ficheros anónimos de práctica">Ficheros anónimos de práctica</h3>
+        <div class="actions" style="margin-top:0"><input type="file" id="impAlu" accept=".json,application/json" multiple class="fa-vh"><label class="btn btn-primary" for="impAlu"><svg class="i"><use href="#i-upload"/></svg><span data-i18n="Añadir ficheros">Añadir ficheros</span></label><button class="btn btn-ghost" id="btnProfEj" type="button"><svg class="i"><use href="#i-eye"/></svg><span data-i18n="Probar con datos simulados">Probar con datos simulados</span></button><button class="btn btn-ghost" id="btnProfLimpia" type="button"><svg class="i"><use href="#i-trash"/></svg><span data-i18n="Quitar todos">Quitar todos</span></button></div>
+        <p class="help" id="profInfo" role="status"></p></div>
+      <div class="card" id="profTabla"></div>
+    </div>
+    <div data-pane="banco" hidden>
+      <div class="card"><h3 data-i18n="Exportar el banco de preguntas">Exportar el banco de preguntas</h3><p class="help" data-i18n="s.exp.help">Para importarlo en Moodle (XML con una categoría por unidad y la misma penalización que la guía) o en otras plataformas (GIFT). Todas las preguntas están pendientes de revisión por el profesorado de la asignatura.</p>
+        <div class="grid2"><div class="field"><label for="expLang" data-i18n="Idioma">Idioma</label><select id="expLang"><option value="es">Español</option><option value="en">English</option><option value="pt">Português</option></select></div><div class="field"><label for="expK" data-i18n="Opciones por pregunta en el examen real">Opciones por pregunta en el examen real</label><input type="number" id="expK" min="2" max="6" value="4"></div></div>
+        <div class="actions"><button class="btn btn-ghost" id="btnXml" type="button">Moodle XML</button><button class="btn btn-ghost" id="btnGift" type="button">GIFT</button><button class="btn btn-ghost" id="btnCsvBanco" type="button">CSV</button></div></div>
+      <div class="card" id="profGuia"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · EVALUACIÓN del alumnado (fuera del recorrido) -->
+<section class="screen" data-step="6">
+  <header class="sh" style="--c:#6B4FD8"><div class="sh-ico"><svg class="i"><use href="#i-quiz"/></svg></div><div><p class="sh-step" data-i18n="Evaluación">Evaluación</p><h2 data-i18n="Evaluación con entrega al profesorado">Evaluación con entrega al profesorado</h2><p class="sh-lede" data-i18n="s.eval.lede">Haz la prueba que ha convocado tu profesorado con su código. Al terminar se genera un fichero con tu nombre que le entregas. No hay límite de tiempo y puedes dejar preguntas en blanco.</p></div></header>
+  <div id="evalApp"></div>
 </section>
 </main>
 
@@ -609,6 +664,7 @@ details.fa-det>summary{cursor:pointer;font:700 17px var(--display);color:var(--t
   <div class="actions"><button class="btn btn-ghost btn-sm" id="btnModelos" type="button" data-i18n="Ver los modelos de mi clave">Ver los modelos de mi clave</button></div>
   <p class="help" id="iaEstado" data-i18n="f.ia.ayuda">La clave se guarda solo en este navegador y se envía únicamente a tu proveedor. Cada persona usa la suya y paga su propio uso. Elige un modelo económico: este uso no necesita el más potente.</p></div></div></div>
 <div class="modal" id="mEnvio" role="dialog" aria-modal="true" aria-labelledby="mEnT"><div class="modal-box"><div class="modal-head"><h2 id="mEnT" data-i18n="Esto es lo que saldría hacia tu proveedor de IA">Esto es lo que saldría hacia tu proveedor de IA</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body"><div id="envioInfo"></div><pre class="fa-pre" id="envioTxt"></pre><label class="fa-chk" style="margin:12px 0"><input type="checkbox" id="envioOk"> <span data-i18n="f.envio.chk">He revisado la muestra y confirmo que puede salir de mi ordenador.</span></label><div class="actions"><button class="btn btn-primary" id="envioSi" type="button" disabled data-i18n="s.enviar">Enviar</button><button class="btn btn-ghost" id="envioNo" type="button" data-i18n="Cancelar">Cancelar</button></div></div></div></div>
+<div class="modal" id="mAlu" role="dialog" aria-modal="true" aria-labelledby="mAluT"><div class="modal-box wide"><div class="modal-head"><h2 id="mAluT" data-i18n="Evaluar una entrega">Evaluar una entrega</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body" id="aluCuerpo"></div><div class="fa-modal-foot"><button class="btn btn-ghost" id="aluPrev" type="button"><svg class="i"><use href="#i-left"/></svg><span data-i18n="Anterior">Anterior</span></button><span class="help" id="aluPos"></span><button class="btn btn-primary" id="aluNext" type="button"><span data-i18n="Siguiente">Siguiente</span><svg class="i"><use href="#i-right"/></svg></button></div></div></div>
 <div class="modal" id="mHelp" role="dialog" aria-modal="true" aria-labelledby="mHelpT"><div class="modal-box"><div class="modal-head"><h2 id="mHelpT" data-i18n="Ayuda">Ayuda</h2><button type="button" data-close data-i18n="Cerrar">Cerrar</button></div><div class="modal-body"><div class="glos" id="glos"></div></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2257,6 +2313,61 @@ const NU = (() => {
     }
     return {est: est.length, items: res};
   }
+  /* ── Evaluación: convocatoria (el código lleva toda la configuración, sin servidor), examen por alumno y corrección en lote ── */
+  const CONV_RX = /^(\d{1,2})-([2-6])-([0-9A-F]{1,3})-([01])-([0-9A-Z]{3,8})$/;
+  function codigoConv({N, k, units, rev, seed}) { const m = units.reduce((s, u) => s | (1 << (u - 1)), 0); return `${N}-${k}-${m.toString(16).toUpperCase()}-${rev ? 1 : 0}-${String(seed).toUpperCase()}`; }
+  function parseConv(code) {
+    const m = CONV_RX.exec(String(code || '').trim().toUpperCase()); if (!m) return null;
+    const mask = parseInt(m[3], 16), N = +m[1]; if (!mask || mask > 0x1FF || N < 1) return null;
+    const units = []; for (let u = 1; u <= 9; u++) if ((mask >> (u - 1)) & 1) units.push(u);
+    return {N, k: +m[2], units, rev: m[4] === '1', seed: m[5], codigo: m[0]};
+  }
+  /* mismas preguntas para todo el alumnado de la convocatoria; el orden es distinto para cada persona (clave = su identidad normalizada) */
+  function examenIds(items, conf, clave) {
+    const pool = items.filter(it => conf.units.includes(it.u)), sel = eligeSimulacro(pool, conf.N, conf.seed);
+    return baraja(sel.length, conf.seed + '|' + clave).map(i => sel[i].id);
+  }
+  /* corrige un fichero de evaluación: resp = [{i, o|null, cf, ms, fl}] frente al banco; lo que no está en el banco se cuenta aparte */
+  function corrigeEval(f, items, k) {
+    const bi = {}, ri = {}; items.forEach(it => { bi[it.id] = it; }); (f.resp || []).forEach(r => { ri[r.i] = r; });
+    const filas = [], resp = []; let desconocidas = 0;
+    for (const id of (f.ids || [])) {
+      const it = bi[id]; if (!it) { desconocidas++; continue; }
+      const r = ri[id] || {}, o = r.o == null ? null : +r.o;
+      filas.push({id, u: it.u, o, c: it.c, ok: o != null && o === it.c, cf: o == null ? 'blanco' : (r.cf || ''), ms: +r.ms || 0, fl: !!r.fl}); resp.push({c: it.c, o});
+    }
+    return {...corrigeSimulacro(resp, k), filas, desconocidas};
+  }
+  /* coincidencia de errores entre dos estudiantes: cola de la binomial con p = 1/3 (hay 3 distractores). Señal para revisar, no prueba. */
+  function colaBinomial(n, m, p) { let tot = 0, c = 1; for (let j = 0; j <= n; j++) { if (j > 0) c = c * (n - j + 1) / j; if (j >= m) tot += c * Math.pow(p, j) * Math.pow(1 - p, n - j); } return tot; }
+  function similitud(alumnos, {minIguales = 5, alfa = 0.0005} = {}) {   // alumnos: [{key, ans: {id: {o, ok}}}]
+    const out = [];
+    for (let a = 0; a < alumnos.length; a++) for (let b = a + 1; b < alumnos.length; b++) {
+      let n = 0, m = 0; const A = alumnos[a].ans, B = alumnos[b].ans;
+      for (const id in A) { const x = A[id], y = B[id]; if (!y || x.o == null || y.o == null || x.ok || y.ok) continue; n++; if (x.o === y.o) m++; }
+      if (m >= minIguales) { const p = colaBinomial(n, m, 1 / 3); if (p < alfa) out.push({a: alumnos[a].key, b: alumnos[b].key, n, m, p}); }
+    }
+    return out.sort((x, y) => x.p - y.p);
+  }
+  /* nota del caso por rúbrica: media ponderada de los criterios puntuados (0-10); la guía no da pesos, por defecto todos iguales */
+  function notaCaso(rub, pesos = {}) {
+    let s = 0, w = 0; for (const id in (rub || {})) { const v = rub[id]; if (v == null || v === '' || isNaN(+v)) continue; const p = pesos[id] != null ? +pesos[id] : 1; s += p * Math.min(10, Math.max(0, +v)); w += p; }
+    return w > 0 ? Math.round(s / w * 100) / 100 : null;
+  }
+  function estadistica(notas) {
+    const v = notas.filter(x => x != null && !isNaN(x)).sort((a, b) => a - b), n = v.length; if (!n) return {n: 0, hist: new Array(10).fill(0)};
+    const media = v.reduce((s, x) => s + x, 0) / n, mediana = n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2, hist = new Array(10).fill(0);
+    v.forEach(x => { hist[Math.min(9, Math.max(0, Math.floor(x)))]++; });
+    return {n, media, mediana, desv: Math.sqrt(v.reduce((s, x) => s + (x - media) ** 2, 0) / n), aprobados: v.filter(x => x >= 5).length / n, min: v[0], max: v[n - 1], hist};
+  }
+  /* avisos sobre el propio fichero (solo orientan al profesorado): demasiado rápido, o siempre la misma opción */
+  function avisosEval(res, tiempoMs) {
+    const av = [], ans = res.filas.filter(f => f.o != null);
+    if (ans.length >= 5 && tiempoMs > 0 && tiempoMs / ans.length < 3000) av.push('rapido');
+    if (ans.length >= 8 && new Set(ans.map(f => f.o)).size === 1) av.push('patron');
+    if (res.desconocidas) av.push('desconocidas');
+    return av;
+  }
   /* aviso de redacción comprobable por código: la opción correcta es claramente la más larga (pista involuntaria) */
   function correctaMasLarga(o, c) { const L = o.map(x => x.length), m = Math.max(...L.filter((_, j) => j !== c)); return L[c] > 1.3 * m && L[c] - m >= 15; }
   /* ── Exportación del banco ── */
@@ -2292,7 +2403,7 @@ const NU = (() => {
   /* el feedback no puede poner notas: se detecta por código (patrón 2) */
   const NOTAS_RX = /\b\d{1,2}(?:[.,]\d+)?\s?(?:\/\s?10|sobre\s+10|out\s+of\s+10|em\s+10|puntos|points|pontos)\b|\b\d{1,3}\s?%|\b(?:aprobad[oa]|suspens[oa]|sobresaliente|notable|matr[ií]cula de honor|pass(?:ed)?|fail(?:ed)?|aprovad[oa]|reprovad[oa])\b/i;
   const tieneNota = s => NOTAS_RX.test(String(s || ''));
-  return {sigm, logit, notaTest, valorContestar, umbralContestar, notaContinua, B, TAU, INTERVALO, DOMINADA, OBJETIVO, nuevoModelo, dif, thetaEf, dominio, probAcierto, registra, siguiente, calibracion, mulberry32, hashStr, baraja, eligeSimulacro, corrigeSimulacro, analitica, correctaMasLarga, aGift, aMoodleXml, bibliografia, tieneNota, DIA};
+  return {sigm, logit, notaTest, valorContestar, umbralContestar, notaContinua, B, TAU, INTERVALO, DOMINADA, OBJETIVO, nuevoModelo, dif, thetaEf, dominio, probAcierto, registra, siguiente, calibracion, mulberry32, hashStr, baraja, eligeSimulacro, corrigeSimulacro, codigoConv, parseConv, examenIds, corrigeEval, similitud, colaBinomial, notaCaso, estadistica, avisosEval, analitica, correctaMasLarga, aGift, aMoodleXml, bibliografia, tieneNota, DIA};
 })();
 if (typeof module !== 'undefined') module.exports = NU;
 
@@ -2403,11 +2514,958 @@ Miró Llinares, F. (2012). El cibercrimen: fenomenología y criminología de la 
   }
 };
 
+/* Traducciones de la evaluación y del panel con contraseña (se suman a I18N de i18n.js). */
+Object.assign(I18N.en, {
+ "Copiado": "Copied",
+ "No se pudo copiar: selecciónalo y copia a mano": "Could not copy: select it and copy by hand",
+ "Tu convocatoria": "Your exam session",
+ "Código de la convocatoria": "Exam session code",
+ "Te lo da el profesorado, o llega dentro del enlace que te ha enviado.": "Your teacher gives it to you, or it comes inside the link they sent.",
+ "Apellidos": "Surname",
+ "Nombre": "Name",
+ "Grupo (opcional)": "Group (optional)",
+ "Identificador de estudiante (opcional)": "Student ID (optional)",
+ "El orden de las preguntas depende de tu nombre: escríbelo igual que en la lista del profesorado.": "The question order depends on your name: write it as it appears on your teacher's list.",
+ "Adjuntar mi caso práctico ({0} palabras) al fichero para que el profesorado lo evalúe": "Attach my case study ({0} words) to the file so my teacher can assess it",
+ "Entiendo que el fichero contendrá mi nombre, mis respuestas y el tiempo dedicado a cada pregunta, y que se lo entregaré solo al profesorado.": "I understand the file will contain my name, my answers and the time spent on each question, and that I will hand it only to my teacher.",
+ "Comenzar la evaluación": "Start the assessment",
+ "Convocatoria válida: {0} preguntas de las unidades {1}, {2} opciones por pregunta.": "Valid exam session: {0} questions from units {1}, {2} options per question.",
+ "Al terminar verás tu corrección.": "When you finish you will see your marking.",
+ "Al terminar solo recibirás un comprobante: la nota la da el profesorado.": "When you finish you will only get a receipt: your teacher gives the grade.",
+ "Ese código no es válido. Revisa que lo has copiado entero (tiene cinco partes separadas por guiones).": "That code is not valid. Check you copied all of it (it has five parts separated by hyphens).",
+ "Mostrar el reloj": "Show the clock",
+ "Ocultar el reloj": "Hide the clock",
+ "Preguntas": "Questions",
+ "Atajos: A–D eligen opción · 1, 2, 3 indican seguridad · F marca para revisar · 0 deja en blanco · N siguiente · P anterior.": "Shortcuts: A–D choose an option · 1, 2, 3 set confidence · F flags for review · 0 leaves blank · N next · P previous.",
+ "{0} de {1} contestadas": "{0} of {1} answered",
+ "{0} en blanco": "{0} blank",
+ "{0} sin tocar": "{0} untouched",
+ "{0} marcadas": "{0} flagged",
+ "Avance": "Progress",
+ "contestada": "answered",
+ "sin tocar": "untouched",
+ "Pregunta {0}: {1}": "Question {0}: {1}",
+ "marcada": "flagged",
+ "Con {0} opciones, cada error resta 1/{0} de pregunta y las respuestas en blanco no restan: contestar compensa si crees tener más de un {1} % de probabilidad de acertar.": "With {0} options each error subtracts 1/{0} of a question and blank answers subtract nothing: answering pays off if you think your chance of being right is above {1} %.",
+ "Has marcado «Lo adivino» en {0} preguntas contestadas. Con esta fórmula contestar al azar no resta de media, pero hace tu nota más variable: si puedes descartar una opción, compensa claramente.": "You marked “I'm guessing” on {0} answered questions. With this formula guessing does not lose on average, but it makes your grade more variable: if you can rule out an option, it clearly pays off.",
+ "Cuando marques «Lo adivino» en alguna pregunta, aquí verás cuántas llevas.": "When you mark “I'm guessing” on a question you will see here how many you have.",
+ "Pregunta {0} de {1}": "Question {0} of {1}",
+ "¿Qué seguridad tienes? (opcional)": "How confident are you? (optional)",
+ "Anterior": "Previous",
+ "Marcar para revisar": "Flag for review",
+ "Revisar y entregar": "Review and submit",
+ "Siguiente": "Next",
+ "Revisa antes de entregar": "Review before submitting",
+ "contestadas": "answered",
+ "marcadas": "flagged",
+ "Sin tocar (se entregarán en blanco). Pulsa una para volver a ella:": "Untouched (they will be submitted blank). Press one to go back to it:",
+ "Marcadas para revisar:": "Flagged for review:",
+ "Al entregar se genera el fichero con tu nombre y no se puede cambiar. Las preguntas sin tocar cuentan como en blanco y no restan.": "On submitting, the file with your name is generated and cannot be changed. Untouched questions count as blank and subtract nothing.",
+ "Volver a las preguntas": "Back to the questions",
+ "Entregar y generar el fichero": "Submit and generate the file",
+ "Tu corrección": "Your marking",
+ "Es la nota del test con la fórmula de la guía. La nota definitiva la fija el profesorado.": "This is the test grade with the syllabus formula. The final grade is set by your teacher.",
+ "Correcta": "Correct",
+ "Incorrecta": "Incorrect",
+ "Tu respuesta: {0}": "Your answer: {0}",
+ "Respuesta correcta: {0}": "Correct answer: {0}",
+ "Entrega generada": "Submission generated",
+ "Entrégale este fichero al profesorado tal cual (no lo abras ni lo edites):": "Hand this file to your teacher as it is (do not open or edit it):",
+ "Sello de comprobación: {0}": "Verification seal: {0}",
+ "Si alguien cambia el fichero después, el panel del profesorado lo detecta.": "If anyone changes the file afterwards, the teacher's panel detects it.",
+ "Descargar de nuevo el fichero": "Download the file again",
+ "Empezar otra evaluación": "Start another assessment",
+ "El fichero incluye tu caso práctico.": "The file includes your case study.",
+ "Pulsa otra vez en 4 segundos para empezar de nuevo: el fichero ya entregado no se borra de tu carpeta de descargas": "Press again within 4 seconds to start over: the file you already submitted stays in your downloads folder",
+ "Panel bloqueado por inactividad": "Panel locked due to inactivity",
+ "Este navegador no permite cifrar (necesita una página segura https). Abre la app desde su dirección de Internet.": "This browser cannot encrypt (it needs a secure https page). Open the app from its web address.",
+ "Crea la contraseña del panel": "Create the panel password",
+ "Protege el panel y cifra en este navegador los nombres, respuestas y notas de tu alumnado. No se envía a ningún sitio.": "It protects the panel and encrypts in this browser your students' names, answers and grades. It is not sent anywhere.",
+ "Si la olvidas no se puede recuperar: tendrás que borrar los datos del panel y volver a cargar los ficheros. Guarda los CSV de notas fuera del navegador.": "If you forget it, it cannot be recovered: you will have to erase the panel data and load the files again. Keep the grade CSVs outside the browser.",
+ "Contraseña (mínimo 8 caracteres)": "Password (at least 8 characters)",
+ "Repite la contraseña": "Repeat the password",
+ "Crear contraseña y entrar": "Create password and enter",
+ "Entrar al panel del profesorado": "Enter the teacher panel",
+ "Contraseña": "Password",
+ "Entrar": "Enter",
+ "He olvidado la contraseña": "I forgot the password",
+ "La contraseña necesita al menos 8 caracteres.": "The password needs at least 8 characters.",
+ "Las dos contraseñas no coinciden.": "The two passwords do not match.",
+ "Preparando el cifrado…": "Setting up encryption…",
+ "Pulsa otra vez en 5 segundos para borrar la contraseña y todos los datos del panel (esto no se puede deshacer).": "Press again within 5 seconds to erase the password and all panel data (this cannot be undone).",
+ "Datos del panel borrados. Crea una contraseña nueva.": "Panel data erased. Create a new password.",
+ "Demasiados intentos. Espera {0} s.": "Too many attempts. Wait {0} s.",
+ "Comprobando…": "Checking…",
+ "Contraseña incorrecta. Espera unos segundos antes de volver a probar.": "Wrong password. Wait a few seconds before trying again.",
+ "Contraseña incorrecta.": "Wrong password.",
+ "Panel bloqueado": "Panel locked",
+ "Mis convocatorias": "My exam sessions",
+ "Código": "Code",
+ "Entregas": "Submissions",
+ "Copiar enlace": "Copy link",
+ "Ver entregas": "View submissions",
+ "Quitar": "Remove",
+ "Aún no has guardado ninguna convocatoria.": "You have not saved any exam session yet.",
+ "Elige al menos una unidad.": "Choose at least one unit.",
+ "Se sortearán {0} preguntas": "{0} questions will be drawn",
+ "las unidades elegidas solo tienen {0}": "the chosen units only have {0}",
+ "Código para el alumnado": "Code for students",
+ "Copiar": "Copy",
+ "Enlace directo (abre la app con el código ya puesto)": "Direct link (opens the app with the code already filled in)",
+ "Guardar en mi lista": "Save to my list",
+ "Cambiar el sorteo": "Redraw",
+ "Probar como alumno": "Try it as a student",
+ "Esa convocatoria ya está en tu lista": "That exam session is already on your list",
+ "Convocatoria guardada": "Exam session saved",
+ "Ya tienes una evaluación en curso en este navegador": "You already have an assessment in progress in this browser",
+ "demasiado grande": "too large",
+ "no es un JSON válido": "not valid JSON",
+ "repetido, ya estaba cargado": "duplicate, already loaded",
+ "sustituye a la entrega anterior de {0}": "replaces the earlier submission by {0}",
+ "ya había una entrega posterior de {0}: se ignora": "there was already a later submission by {0}: ignored",
+ "{0} entregas añadidas": "{0} submissions added",
+ "Resumen": "Summary",
+ "Aún no has cargado ninguna entrega.": "You have not loaded any submission yet.",
+ "Clase SIMULADA: no son estudiantes reales": "SIMULATED class: not real students",
+ "entregas": "submissions",
+ "media del test": "test average",
+ "mediana": "median",
+ "con test ≥ 5": "with test ≥ 5",
+ "{0} con caso práctico adjunto · {1} ya evaluados con rúbrica o nota manual · nota final media: {2}": "{0} with a case study attached · {1} already assessed with the rubric or a manual grade · average final grade: {2}",
+ "Histograma de las notas del test: {0}": "Histogram of test grades: {0}",
+ "C / I / B": "C / W / B",
+ "Avisos": "Warnings",
+ "pendiente": "pending",
+ "test < 5": "test < 5",
+ "falta el caso": "case missing",
+ "modificado": "modified",
+ "muy rápido": "very fast",
+ "patrón": "pattern",
+ "errores coincidentes": "matching errors",
+ "banco ajeno": "foreign bank",
+ "Evaluar": "Assess",
+ "Ninguna entrega coincide con el filtro.": "No submission matches the filter.",
+ "Carga ficheros o prueba con una clase simulada.": "Load files or try a simulated class.",
+ "Coincidencia de errores entre entregas": "Matching errors between submissions",
+ "Mira solo las preguntas que dos personas fallaron a la vez y cuenta cuántas veces eligieron el mismo distractor. Es una señal estadística para revisar con calma, no una prueba de copia: también puede deberse a un distractor muy atractivo o a haber estudiado juntos.": "It looks only at the questions two people both got wrong and counts how often they chose the same distractor. It is a statistical signal to review calmly, not proof of copying: it can also come from a very attractive distractor or from having studied together.",
+ "{0} de {1} errores compartidos con la misma opción (probabilidad por azar {2})": "{0} of {1} shared errors with the same option (chance probability {2})",
+ "No hay parejas con coincidencias llamativas.": "There are no pairs with striking matches.",
+ "Pulsa otra vez en 4 segundos para quitar todas las entregas y sus notas.": "Press again within 4 seconds to remove all submissions and their grades.",
+ "{0} de {1}": "{0} of {1}",
+ "simulado": "simulated",
+ "entregado el {0}": "submitted on {0}",
+ "sello {0}": "seal {0}",
+ "Test": "Test",
+ "Ver las {0} respuestas": "View the {0} answers",
+ "Respondió": "Answered",
+ "Correcta: {0}": "Correct: {0}",
+ "Sin título": "Untitled",
+ "Leer el texto del caso": "Read the case text",
+ "Rúbrica con los ocho criterios de la guía (0–10). La guía no da pesos: por defecto valen todos igual; puedes cambiarlos abajo.": "Rubric with the eight syllabus criteria (0–10). The syllabus gives no weights: by default all count the same; you can change them below.",
+ "Nota de {0}": "Grade for {0}",
+ "Pesos de los criterios": "Criterion weights",
+ "Repetir el borrador con IA": "Redo the AI draft",
+ "Borrador de comentarios con IA": "AI draft comments",
+ "Esta entrega no incluye caso práctico.": "This submission does not include a case study.",
+ "Comentario para el alumno": "Comment for the student",
+ "Nota del caso fijada a mano (opcional, 0-10)": "Case grade set by hand (optional, 0-10)",
+ "Caso por rúbrica: {0}": "Case by rubric: {0}",
+ "Nota final (70 % test + 30 % caso): {0}": "Final grade (70 % test + 30 % case): {0}",
+ "Test por debajo de 5: la guía no dice cómo queda": "Test below 5: the syllabus does not say how it is graded",
+ "Falta la nota del caso": "The case grade is missing",
+ "Borrador de la IA (revísalo: no es una nota)": "AI draft (review it: it is not a grade)",
+ "cita no verificada en el texto": "quote not verified in the text",
+ "Copiar al comentario": "Copy to the comment",
+ "Copiado al comentario": "Copied to the comment",
+ "Este caso tiene menos de unas 150 palabras: no se comenta": "This case has fewer than about 150 words: it is not commented",
+ "Pega tu clave de IA para continuar": "Paste your AI key to continue",
+ "Leyendo el caso…": "Reading the case…",
+ "No hay casos pendientes de borrador entre las entregas que ves": "There are no cases awaiting a draft among the submissions you see",
+ "Comentando {0} de {1}…": "Commenting {0} of {1}…",
+ "Parar": "Stop",
+ "{0} borradores listos: ábrelos desde «Evaluar». Son borradores, no notas.": "{0} drafts ready: open them from “Assess”. They are drafts, not grades.",
+ "{0} borradores guardados": "{0} drafts saved",
+ "No hay entregas que exportar": "There are no submissions to export",
+ "apellidos": "surname",
+ "nombre": "name",
+ "grupo": "group",
+ "identificador": "id",
+ "convocatoria": "exam session",
+ "nota test": "test grade",
+ "nota caso": "case grade",
+ "nota final": "final grade",
+ "estado": "status",
+ "avisos": "warnings",
+ "entregado": "submitted",
+ "Correctas: {0} · incorrectas: {1} · en blanco: {2}": "Correct: {0} · incorrect: {1} · blank: {2}",
+ "Fórmula de la guía: ((correctas − incorrectas / {0}) / preguntas) · 10 = {1}": "Syllabus formula: ((correct − incorrect / {0}) / questions) · 10 = {1}",
+ "Nota del caso": "Case grade",
+ "Comentario del profesorado": "Teacher's comment",
+ "Nota final": "Final grade",
+ "70 % test + 30 % caso": "70 % test + 30 % case",
+ "Escribiendo informes ({0} de {1})…": "Writing reports ({0} of {1})…",
+ "Informe orientativo generado con {0}: la calificación definitiva la fija el profesorado.": "Indicative report generated with {0}: the final grade is set by the teacher.",
+ "{0} informes en el ZIP": "{0} reports in the ZIP",
+ "Clase simulada cargada: no son estudiantes reales": "Simulated class loaded: not real students",
+ "fichero modificado después de generarse": "file modified after it was generated",
+ "respuestas muy rápidas (menos de 3 s por pregunta)": "very fast answers (under 3 s per question)",
+ "siempre la misma opción": "always the same option",
+ "preguntas que no son de este banco": "questions that are not from this bank",
+ "errores muy coincidentes con otra entrega": "errors that closely match another submission",
+ "no es un fichero de evaluación de esta app": "not an assessment file from this app",
+ "el código de convocatoria no es válido": "the exam session code is not valid",
+ "faltan el nombre o los apellidos": "name or surname missing",
+ "las respuestas no tienen el formato esperado": "the answers do not have the expected format",
+ "Evaluación en lote": "Batch assessment",
+ "Convocatorias": "Exam sessions",
+ "Analítica de preguntas": "Question analytics",
+ "Banco y guía": "Bank and syllabus",
+ "Todas las entregas": "All submissions",
+ "Con avisos": "With warnings",
+ "Caso pendiente de evaluar": "Case awaiting assessment",
+ "Sin caso práctico": "No case study",
+ "Test por debajo de 5": "Test below 5",
+ "Alumno": "Student",
+ "Caso": "Case",
+ "Final": "Final",
+ "Tiempo": "Time",
+ "Evaluación": "Assessment",
+ "s.evalbtn": "Take an assessment",
+ "s.prof.lede2": "Set exam sessions, mark in batch the files your students hand in, and review how each question performs. The panel proposes; you decide. Everything is computed in this browser and stored encrypted with your password.",
+ "s.tabs.aria": "Panel sections",
+ "Bloquear el panel": "Lock the panel",
+ "Ficheros de evaluación del alumnado": "Student assessment files",
+ "s.lote.help": "Each student hands you a file with their name (evaluacion_surname_name_….json). Drag them all in at once, pick them, or select the whole folder: the panel marks them with the syllabus formula, checks each file's seal and detects repeated submissions.",
+ "s.dz.aria": "Drop files or press to choose them",
+ "s.dz.t": "Drop the .json files here",
+ "s.dz.s": "or press to choose them",
+ "Elegir una carpeta": "Choose a folder",
+ "Probar con una clase simulada": "Try a simulated class",
+ "Buscar por nombre": "Search by name",
+ "Mostrar": "Show",
+ "Convocatoria": "Exam session",
+ "Notas en CSV": "Grades as CSV",
+ "Informes individuales (ZIP)": "Individual reports (ZIP)",
+ "Borradores de comentarios con IA": "AI draft comments",
+ "Quitar todas las entregas": "Remove all submissions",
+ "Nueva convocatoria": "New exam session",
+ "s.conv.help": "The exam session is summarised in a code that you give students (or in a link). With the same code everyone gets the same questions, in a different order for each person. No server needed.",
+ "Nombre de la convocatoria (solo para ti)": "Session name (only for you)",
+ "s.conv.ph": "January midterm, group A",
+ "Unidades que entran": "Units included",
+ "Opciones por pregunta (para la fórmula)": "Options per question (for the formula)",
+ "s.conv.k": "The bank has 4 options per question; change it only if you want another penalty.",
+ "Mostrar la corrección al alumnado al terminar": "Show students their marking when they finish",
+ "s.conv.rev": "If you untick it, the student only gets a receipt and you give the grade.",
+ "Ficheros anónimos de práctica": "Anonymous practice files",
+ "Evaluación con entrega al profesorado": "Assessment handed in to your teacher",
+ "s.eval.lede": "Take the test your teacher has set, using their code. When you finish, a file with your name is generated and you hand it in. There is no time limit and you can leave questions blank.",
+ "Evaluar una entrega": "Assess a submission",
+ "Evaluación y panel del profesorado": "Assessment and teacher panel",
+ "Con el código de una convocatoria haces la prueba y se genera un fichero con tu nombre que entregas al profesorado: contiene tus respuestas, tu seguridad y el tiempo por pregunta, y opcionalmente tu caso práctico. El profesorado entra en su panel con una contraseña, carga todos los ficheros a la vez y los corrige con la fórmula de la guía; sus datos se guardan cifrados en su navegador. Esta app no tiene servidor: sirve para evaluación formativa o de bajo riesgo; para una prueba con consecuencias, usa Moodle (el panel exporta el banco).": "With an exam session code you take the test and a file with your name is generated, which you hand in to your teacher: it contains your answers, your confidence and the time per question, and optionally your case study. Teachers enter their panel with a password, load all the files at once and mark them with the syllabus formula; their data is stored encrypted in their browser. This app has no server: it suits formative or low-stakes assessment; for a high-stakes test, use Moodle (the panel exports the bank)."
+});
+Object.assign(I18N.pt, {
+ "Copiado": "Copiado",
+ "No se pudo copiar: selecciónalo y copia a mano": "Não foi possível copiar: selecione e copie manualmente",
+ "Tu convocatoria": "A sua convocatória",
+ "Código de la convocatoria": "Código da convocatória",
+ "Te lo da el profesorado, o llega dentro del enlace que te ha enviado.": "É fornecido pelo professor ou vem no link que lhe enviou.",
+ "Apellidos": "Apelidos",
+ "Nombre": "Nome",
+ "Grupo (opcional)": "Grupo (opcional)",
+ "Identificador de estudiante (opcional)": "Identificador de estudante (opcional)",
+ "El orden de las preguntas depende de tu nombre: escríbelo igual que en la lista del profesorado.": "A ordem das perguntas depende do seu nome: escreva-o como na lista do professor.",
+ "Adjuntar mi caso práctico ({0} palabras) al fichero para que el profesorado lo evalúe": "Anexar o meu caso prático ({0} palavras) ao ficheiro para o professor o avaliar",
+ "Entiendo que el fichero contendrá mi nombre, mis respuestas y el tiempo dedicado a cada pregunta, y que se lo entregaré solo al profesorado.": "Compreendo que o ficheiro conterá o meu nome, as minhas respostas e o tempo gasto em cada pergunta, e que o entregarei apenas ao professor.",
+ "Comenzar la evaluación": "Começar a avaliação",
+ "Convocatoria válida: {0} preguntas de las unidades {1}, {2} opciones por pregunta.": "Convocatória válida: {0} perguntas das unidades {1}, {2} opções por pergunta.",
+ "Al terminar verás tu corrección.": "No fim verá a sua correção.",
+ "Al terminar solo recibirás un comprobante: la nota la da el profesorado.": "No fim só receberá um comprovativo: a nota é dada pelo professor.",
+ "Ese código no es válido. Revisa que lo has copiado entero (tiene cinco partes separadas por guiones).": "Esse código não é válido. Confirme que o copiou inteiro (tem cinco partes separadas por hífenes).",
+ "Mostrar el reloj": "Mostrar o relógio",
+ "Ocultar el reloj": "Ocultar o relógio",
+ "Preguntas": "Perguntas",
+ "Atajos: A–D eligen opción · 1, 2, 3 indican seguridad · F marca para revisar · 0 deja en blanco · N siguiente · P anterior.": "Atalhos: A–D escolhem a opção · 1, 2, 3 indicam a segurança · F marca para rever · 0 deixa em branco · N seguinte · P anterior.",
+ "{0} de {1} contestadas": "{0} de {1} respondidas",
+ "{0} en blanco": "{0} em branco",
+ "{0} sin tocar": "{0} por tocar",
+ "{0} marcadas": "{0} marcadas",
+ "Avance": "Progresso",
+ "contestada": "respondida",
+ "sin tocar": "por tocar",
+ "Pregunta {0}: {1}": "Pergunta {0}: {1}",
+ "marcada": "marcada",
+ "Con {0} opciones, cada error resta 1/{0} de pregunta y las respuestas en blanco no restan: contestar compensa si crees tener más de un {1} % de probabilidad de acertar.": "Com {0} opções, cada erro retira 1/{0} de pergunta e as respostas em branco não retiram: responder compensa se achar que tem mais de {1} % de probabilidade de acertar.",
+ "Has marcado «Lo adivino» en {0} preguntas contestadas. Con esta fórmula contestar al azar no resta de media, pero hace tu nota más variable: si puedes descartar una opción, compensa claramente.": "Marcou «Estou a adivinhar» em {0} perguntas respondidas. Com esta fórmula responder ao acaso não retira em média, mas torna a nota mais variável: se puder descartar uma opção, compensa claramente.",
+ "Cuando marques «Lo adivino» en alguna pregunta, aquí verás cuántas llevas.": "Quando marcar «Estou a adivinhar» numa pergunta, verá aqui quantas leva.",
+ "Pregunta {0} de {1}": "Pergunta {0} de {1}",
+ "¿Qué seguridad tienes? (opcional)": "Que segurança tem? (opcional)",
+ "Anterior": "Anterior",
+ "Marcar para revisar": "Marcar para rever",
+ "Revisar y entregar": "Rever e entregar",
+ "Siguiente": "Seguinte",
+ "Revisa antes de entregar": "Reveja antes de entregar",
+ "contestadas": "respondidas",
+ "marcadas": "marcadas",
+ "Sin tocar (se entregarán en blanco). Pulsa una para volver a ella:": "Por tocar (serão entregues em branco). Prima uma para voltar a ela:",
+ "Marcadas para revisar:": "Marcadas para rever:",
+ "Al entregar se genera el fichero con tu nombre y no se puede cambiar. Las preguntas sin tocar cuentan como en blanco y no restan.": "Ao entregar gera-se o ficheiro com o seu nome e não pode ser alterado. As perguntas por tocar contam como em branco e não retiram.",
+ "Volver a las preguntas": "Voltar às perguntas",
+ "Entregar y generar el fichero": "Entregar e gerar o ficheiro",
+ "Tu corrección": "A sua correção",
+ "Es la nota del test con la fórmula de la guía. La nota definitiva la fija el profesorado.": "É a nota do teste com a fórmula do guia. A nota definitiva é fixada pelo professor.",
+ "Correcta": "Correta",
+ "Incorrecta": "Incorreta",
+ "Tu respuesta: {0}": "A sua resposta: {0}",
+ "Respuesta correcta: {0}": "Resposta correta: {0}",
+ "Entrega generada": "Entrega gerada",
+ "Entrégale este fichero al profesorado tal cual (no lo abras ni lo edites):": "Entregue este ficheiro ao professor tal como está (não o abra nem edite):",
+ "Sello de comprobación: {0}": "Selo de verificação: {0}",
+ "Si alguien cambia el fichero después, el panel del profesorado lo detecta.": "Se alguém alterar o ficheiro depois, o painel do professor deteta-o.",
+ "Descargar de nuevo el fichero": "Descarregar de novo o ficheiro",
+ "Empezar otra evaluación": "Começar outra avaliação",
+ "El fichero incluye tu caso práctico.": "O ficheiro inclui o seu caso prático.",
+ "Pulsa otra vez en 4 segundos para empezar de nuevo: el fichero ya entregado no se borra de tu carpeta de descargas": "Prima de novo em 4 segundos para recomeçar: o ficheiro já entregue não é apagado da sua pasta de descargas",
+ "Panel bloqueado por inactividad": "Painel bloqueado por inatividade",
+ "Este navegador no permite cifrar (necesita una página segura https). Abre la app desde su dirección de Internet.": "Este navegador não permite cifrar (precisa de uma página segura https). Abra a app a partir do seu endereço na Internet.",
+ "Crea la contraseña del panel": "Crie a palavra-passe do painel",
+ "Protege el panel y cifra en este navegador los nombres, respuestas y notas de tu alumnado. No se envía a ningún sitio.": "Protege o painel e cifra neste navegador os nomes, respostas e notas dos seus alunos. Não é enviada para lado nenhum.",
+ "Si la olvidas no se puede recuperar: tendrás que borrar los datos del panel y volver a cargar los ficheros. Guarda los CSV de notas fuera del navegador.": "Se a esquecer não pode ser recuperada: terá de apagar os dados do painel e voltar a carregar os ficheiros. Guarde os CSV das notas fora do navegador.",
+ "Contraseña (mínimo 8 caracteres)": "Palavra-passe (mínimo 8 caracteres)",
+ "Repite la contraseña": "Repita a palavra-passe",
+ "Crear contraseña y entrar": "Criar palavra-passe e entrar",
+ "Entrar al panel del profesorado": "Entrar no painel do professor",
+ "Contraseña": "Palavra-passe",
+ "Entrar": "Entrar",
+ "He olvidado la contraseña": "Esqueci-me da palavra-passe",
+ "La contraseña necesita al menos 8 caracteres.": "A palavra-passe precisa de pelo menos 8 caracteres.",
+ "Las dos contraseñas no coinciden.": "As duas palavras-passe não coincidem.",
+ "Preparando el cifrado…": "A preparar a cifragem…",
+ "Pulsa otra vez en 5 segundos para borrar la contraseña y todos los datos del panel (esto no se puede deshacer).": "Prima de novo em 5 segundos para apagar a palavra-passe e todos os dados do painel (não se pode desfazer).",
+ "Datos del panel borrados. Crea una contraseña nueva.": "Dados do painel apagados. Crie uma palavra-passe nova.",
+ "Demasiados intentos. Espera {0} s.": "Demasiadas tentativas. Aguarde {0} s.",
+ "Comprobando…": "A verificar…",
+ "Contraseña incorrecta. Espera unos segundos antes de volver a probar.": "Palavra-passe incorreta. Aguarde uns segundos antes de tentar de novo.",
+ "Contraseña incorrecta.": "Palavra-passe incorreta.",
+ "Panel bloqueado": "Painel bloqueado",
+ "Mis convocatorias": "As minhas convocatórias",
+ "Código": "Código",
+ "Entregas": "Entregas",
+ "Copiar enlace": "Copiar ligação",
+ "Ver entregas": "Ver entregas",
+ "Quitar": "Remover",
+ "Aún no has guardado ninguna convocatoria.": "Ainda não guardou nenhuma convocatória.",
+ "Elige al menos una unidad.": "Escolha pelo menos uma unidade.",
+ "Se sortearán {0} preguntas": "Serão sorteadas {0} perguntas",
+ "las unidades elegidas solo tienen {0}": "as unidades escolhidas só têm {0}",
+ "Código para el alumnado": "Código para os alunos",
+ "Copiar": "Copiar",
+ "Enlace directo (abre la app con el código ya puesto)": "Ligação direta (abre a app com o código já preenchido)",
+ "Guardar en mi lista": "Guardar na minha lista",
+ "Cambiar el sorteo": "Alterar o sorteio",
+ "Probar como alumno": "Experimentar como aluno",
+ "Esa convocatoria ya está en tu lista": "Essa convocatória já está na sua lista",
+ "Convocatoria guardada": "Convocatória guardada",
+ "Ya tienes una evaluación en curso en este navegador": "Já tem uma avaliação em curso neste navegador",
+ "demasiado grande": "demasiado grande",
+ "no es un JSON válido": "não é um JSON válido",
+ "repetido, ya estaba cargado": "repetido, já estava carregado",
+ "sustituye a la entrega anterior de {0}": "substitui a entrega anterior de {0}",
+ "ya había una entrega posterior de {0}: se ignora": "já havia uma entrega posterior de {0}: ignorada",
+ "{0} entregas añadidas": "{0} entregas adicionadas",
+ "Resumen": "Resumo",
+ "Aún no has cargado ninguna entrega.": "Ainda não carregou nenhuma entrega.",
+ "Clase SIMULADA: no son estudiantes reales": "Turma SIMULADA: não são estudantes reais",
+ "entregas": "entregas",
+ "media del test": "média do teste",
+ "mediana": "mediana",
+ "con test ≥ 5": "com teste ≥ 5",
+ "{0} con caso práctico adjunto · {1} ya evaluados con rúbrica o nota manual · nota final media: {2}": "{0} com caso prático anexo · {1} já avaliados com rubrica ou nota manual · nota final média: {2}",
+ "Histograma de las notas del test: {0}": "Histograma das notas do teste: {0}",
+ "C / I / B": "C / I / B",
+ "Avisos": "Avisos",
+ "pendiente": "pendente",
+ "test < 5": "teste < 5",
+ "falta el caso": "falta o caso",
+ "modificado": "modificado",
+ "muy rápido": "muito rápido",
+ "patrón": "padrão",
+ "errores coincidentes": "erros coincidentes",
+ "banco ajeno": "banco alheio",
+ "Evaluar": "Avaliar",
+ "Ninguna entrega coincide con el filtro.": "Nenhuma entrega corresponde ao filtro.",
+ "Carga ficheros o prueba con una clase simulada.": "Carregue ficheiros ou experimente uma turma simulada.",
+ "Coincidencia de errores entre entregas": "Coincidência de erros entre entregas",
+ "Mira solo las preguntas que dos personas fallaron a la vez y cuenta cuántas veces eligieron el mismo distractor. Es una señal estadística para revisar con calma, no una prueba de copia: también puede deberse a un distractor muy atractivo o a haber estudiado juntos.": "Considera apenas as perguntas que duas pessoas erraram ao mesmo tempo e conta quantas vezes escolheram o mesmo distrator. É um sinal estatístico para rever com calma, não uma prova de cópia: também pode dever-se a um distrator muito atrativo ou a terem estudado juntos.",
+ "{0} de {1} errores compartidos con la misma opción (probabilidad por azar {2})": "{0} de {1} erros partilhados com a mesma opção (probabilidade por acaso {2})",
+ "No hay parejas con coincidencias llamativas.": "Não há pares com coincidências marcantes.",
+ "Pulsa otra vez en 4 segundos para quitar todas las entregas y sus notas.": "Prima de novo em 4 segundos para remover todas as entregas e as respetivas notas.",
+ "{0} de {1}": "{0} de {1}",
+ "simulado": "simulado",
+ "entregado el {0}": "entregue em {0}",
+ "sello {0}": "selo {0}",
+ "Test": "Teste",
+ "Ver las {0} respuestas": "Ver as {0} respostas",
+ "Respondió": "Respondeu",
+ "Correcta: {0}": "Correta: {0}",
+ "Sin título": "Sem título",
+ "Leer el texto del caso": "Ler o texto do caso",
+ "Rúbrica con los ocho criterios de la guía (0–10). La guía no da pesos: por defecto valen todos igual; puedes cambiarlos abajo.": "Rubrica com os oito critérios do guia (0–10). O guia não dá pesos: por defeito valem todos o mesmo; pode alterá-los abaixo.",
+ "Nota de {0}": "Nota de {0}",
+ "Pesos de los criterios": "Pesos dos critérios",
+ "Repetir el borrador con IA": "Repetir o rascunho com IA",
+ "Borrador de comentarios con IA": "Rascunho de comentários com IA",
+ "Esta entrega no incluye caso práctico.": "Esta entrega não inclui caso prático.",
+ "Comentario para el alumno": "Comentário para o aluno",
+ "Nota del caso fijada a mano (opcional, 0-10)": "Nota do caso fixada à mão (opcional, 0-10)",
+ "Caso por rúbrica: {0}": "Caso por rubrica: {0}",
+ "Nota final (70 % test + 30 % caso): {0}": "Nota final (70 % teste + 30 % caso): {0}",
+ "Test por debajo de 5: la guía no dice cómo queda": "Teste abaixo de 5: o guia não diz como fica",
+ "Falta la nota del caso": "Falta a nota do caso",
+ "Borrador de la IA (revísalo: no es una nota)": "Rascunho da IA (reveja-o: não é uma nota)",
+ "cita no verificada en el texto": "citação não verificada no texto",
+ "Copiar al comentario": "Copiar para o comentário",
+ "Copiado al comentario": "Copiado para o comentário",
+ "Este caso tiene menos de unas 150 palabras: no se comenta": "Este caso tem menos de cerca de 150 palavras: não é comentado",
+ "Pega tu clave de IA para continuar": "Cole a sua chave de IA para continuar",
+ "Leyendo el caso…": "A ler o caso…",
+ "No hay casos pendientes de borrador entre las entregas que ves": "Não há casos a aguardar rascunho entre as entregas que vê",
+ "Comentando {0} de {1}…": "A comentar {0} de {1}…",
+ "Parar": "Parar",
+ "{0} borradores listos: ábrelos desde «Evaluar». Son borradores, no notas.": "{0} rascunhos prontos: abra-os em «Avaliar». São rascunhos, não notas.",
+ "{0} borradores guardados": "{0} rascunhos guardados",
+ "No hay entregas que exportar": "Não há entregas para exportar",
+ "apellidos": "apelidos",
+ "nombre": "nome",
+ "grupo": "grupo",
+ "identificador": "identificador",
+ "convocatoria": "convocatória",
+ "nota test": "nota teste",
+ "nota caso": "nota caso",
+ "nota final": "nota final",
+ "estado": "estado",
+ "avisos": "avisos",
+ "entregado": "entregue",
+ "Correctas: {0} · incorrectas: {1} · en blanco: {2}": "Corretas: {0} · incorretas: {1} · em branco: {2}",
+ "Fórmula de la guía: ((correctas − incorrectas / {0}) / preguntas) · 10 = {1}": "Fórmula do guia: ((corretas − incorretas / {0}) / perguntas) · 10 = {1}",
+ "Nota del caso": "Nota do caso",
+ "Comentario del profesorado": "Comentário do professor",
+ "Nota final": "Nota final",
+ "70 % test + 30 % caso": "70 % teste + 30 % caso",
+ "Escribiendo informes ({0} de {1})…": "A escrever relatórios ({0} de {1})…",
+ "Informe orientativo generado con {0}: la calificación definitiva la fija el profesorado.": "Relatório indicativo gerado com {0}: a classificação definitiva é fixada pelo professor.",
+ "{0} informes en el ZIP": "{0} relatórios no ZIP",
+ "Clase simulada cargada: no son estudiantes reales": "Turma simulada carregada: não são estudantes reais",
+ "fichero modificado después de generarse": "ficheiro modificado depois de gerado",
+ "respuestas muy rápidas (menos de 3 s por pregunta)": "respostas muito rápidas (menos de 3 s por pergunta)",
+ "siempre la misma opción": "sempre a mesma opção",
+ "preguntas que no son de este banco": "perguntas que não são deste banco",
+ "errores muy coincidentes con otra entrega": "erros muito coincidentes com outra entrega",
+ "no es un fichero de evaluación de esta app": "não é um ficheiro de avaliação desta app",
+ "el código de convocatoria no es válido": "o código da convocatória não é válido",
+ "faltan el nombre o los apellidos": "faltam o nome ou os apelidos",
+ "las respuestas no tienen el formato esperado": "as respostas não têm o formato esperado",
+ "Evaluación en lote": "Avaliação em lote",
+ "Convocatorias": "Convocatórias",
+ "Analítica de preguntas": "Analítica das perguntas",
+ "Banco y guía": "Banco e guia",
+ "Todas las entregas": "Todas as entregas",
+ "Con avisos": "Com avisos",
+ "Caso pendiente de evaluar": "Caso por avaliar",
+ "Sin caso práctico": "Sem caso prático",
+ "Test por debajo de 5": "Teste abaixo de 5",
+ "Alumno": "Aluno",
+ "Caso": "Caso",
+ "Final": "Final",
+ "Tiempo": "Tempo",
+ "Evaluación": "Avaliação",
+ "s.evalbtn": "Fazer uma avaliação",
+ "s.prof.lede2": "Convoque avaliações, corrija em lote os ficheiros que os alunos lhe entregarem e reveja como funciona cada pergunta. O painel propõe; decide o professor. Tudo é calculado neste navegador e guardado cifrado com a sua palavra-passe.",
+ "s.tabs.aria": "Secções do painel",
+ "Bloquear el panel": "Bloquear o painel",
+ "Ficheros de evaluación del alumnado": "Ficheiros de avaliação dos alunos",
+ "s.lote.help": "Cada estudante entrega-lhe um ficheiro com o seu nome (evaluacion_apelidos_nome_….json). Arraste-os todos de uma vez, escolha-os ou selecione a pasta inteira: o painel corrige-os com a fórmula do guia, verifica o selo de cada ficheiro e deteta entregas repetidas.",
+ "s.dz.aria": "Largar ficheiros ou premir para os escolher",
+ "s.dz.t": "Largue aqui os ficheiros .json",
+ "s.dz.s": "ou prima para os escolher",
+ "Elegir una carpeta": "Escolher uma pasta",
+ "Probar con una clase simulada": "Experimentar com uma turma simulada",
+ "Buscar por nombre": "Pesquisar por nome",
+ "Mostrar": "Mostrar",
+ "Convocatoria": "Convocatória",
+ "Notas en CSV": "Notas em CSV",
+ "Informes individuales (ZIP)": "Relatórios individuais (ZIP)",
+ "Borradores de comentarios con IA": "Rascunhos de comentários com IA",
+ "Quitar todas las entregas": "Remover todas as entregas",
+ "Nueva convocatoria": "Nova convocatória",
+ "s.conv.help": "A convocatória resume-se num código que dá aos alunos (ou numa ligação). Com o mesmo código todos recebem as mesmas perguntas, por ordem diferente para cada pessoa. Não é preciso servidor.",
+ "Nombre de la convocatoria (solo para ti)": "Nome da convocatória (só para si)",
+ "s.conv.ph": "Parcial de janeiro, grupo A",
+ "Unidades que entran": "Unidades incluídas",
+ "Opciones por pregunta (para la fórmula)": "Opções por pergunta (para a fórmula)",
+ "s.conv.k": "O banco tem 4 opções por pergunta; altere-o só se quiser outra penalização.",
+ "Mostrar la corrección al alumnado al terminar": "Mostrar a correção aos alunos ao terminar",
+ "s.conv.rev": "Se desmarcar, o aluno só recebe um comprovativo e a nota é dada por si.",
+ "Ficheros anónimos de práctica": "Ficheiros anónimos de prática",
+ "Evaluación con entrega al profesorado": "Avaliação com entrega ao professor",
+ "s.eval.lede": "Faça a prova que o professor convocou, com o código dele. No fim gera-se um ficheiro com o seu nome que lhe entrega. Não há limite de tempo e pode deixar perguntas em branco.",
+ "Evaluar una entrega": "Avaliar uma entrega",
+ "Evaluación y panel del profesorado": "Avaliação e painel do professor",
+ "Con el código de una convocatoria haces la prueba y se genera un fichero con tu nombre que entregas al profesorado: contiene tus respuestas, tu seguridad y el tiempo por pregunta, y opcionalmente tu caso práctico. El profesorado entra en su panel con una contraseña, carga todos los ficheros a la vez y los corrige con la fórmula de la guía; sus datos se guardan cifrados en su navegador. Esta app no tiene servidor: sirve para evaluación formativa o de bajo riesgo; para una prueba con consecuencias, usa Moodle (el panel exporta el banco).": "Com o código de uma convocatória faz a prova e gera-se um ficheiro com o seu nome que entrega ao professor: contém as suas respostas, a sua segurança e o tempo por pergunta, e opcionalmente o seu caso prático. O professor entra no painel com uma palavra-passe, carrega todos os ficheiros de uma vez e corrige-os com a fórmula do guia; os dados ficam guardados cifrados no navegador. Esta app não tem servidor: serve para avaliação formativa ou de baixo risco; para uma prova com consequências, use o Moodle (o painel exporta o banco)."
+});
+
+/* ══ Evaluación: examen con fichero nominal (alumnado) y panel con contraseña para corregir en lote (profesorado).
+   Sin servidor: el alumno descarga un fichero con su nombre y se lo entrega al profesorado, que los carga todos a la vez.
+   La contraseña cifra (AES-GCM, clave PBKDF2) todo lo del profesorado en este navegador. ══ */
+const FORMATO_EVAL = 'ciberdelincuencia/evaluacion/1';
+const IDLE_MS = 10 * 60 * 1000;   // el panel se bloquea solo tras 10 minutos sin actividad
+const slugN = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40) || 'x';
+const evaClave = a => norm((a.apellidos || '') + ' ' + (a.nombre || ''));
+const sello4 = s => String(s || '').slice(0, 8).toUpperCase().replace(/(.{4})(.{4})/, '$1-$2');
+const fmt2 = x => x == null || isNaN(x) ? '—' : x.toLocaleString(locale(), {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const fecha = ms => ms ? new Date(ms).toLocaleString(locale(), {dateStyle: 'short', timeStyle: 'short'}) : '—';
+const copia = async txt => { try { await navigator.clipboard.writeText(txt); toast(t('Copiado')); } catch { toast(t('No se pudo copiar: selecciónalo y copia a mano')); } };
+const EVA0 = () => ({stage: 'datos', cod: '', a: {apellidos: '', nombre: '', grupo: '', id: ''}, adj: false, ok: false, i: 0, resp: {}, ids: [], conv: null, ini: 0, file: null});
+const evaE = () => S.eva || (S.eva = EVA0());
+
+/* ═══════════ ALUMNADO ═══════════ */
+let _tq = 0, _clk = null;
+function evTick() { const E = S.eva; if (!E || E.stage !== 'examen' || !_tq) return; const id = E.ids[E.i], r = E.resp[id] || (E.resp[id] = {}); r.ms = (r.ms || 0) + Math.min(300000, Date.now() - _tq); _tq = Date.now(); }
+document.addEventListener('visibilitychange', () => { if (document.hidden) { evTick(); guarda(); } else _tq = Date.now(); });
+const evEstado = id => { const r = (evaE().resp || {})[id]; return r && r.o != null ? 'ans' : r && r.b ? 'blank' : 'todo'; };
+const evCuenta = () => { const E = evaE(), c = {ans: 0, blank: 0, todo: 0, fl: 0, azar: 0}; E.ids.forEach(id => { c[evEstado(id)]++; const r = E.resp[id]; if (r && r.fl) c.fl++; if (r && r.o != null && r.cf === 'azar') c.azar++; }); return c; };
+
+function pintaEval() {
+  const E = evaE(), app = $('evalApp'); clearInterval(_clk);
+  if (E.stage === 'examen') { _tq = Date.now(); return pintaExamen(); }
+  if (E.stage === 'revisa') return pintaRevisa();
+  if (E.stage === 'fin') return pintaFinEval();
+  app.innerHTML = `<div class="card"><h3>${esc(t('Tu convocatoria'))}</h3>
+    <div class="field"><label for="evCod">${esc(t('Código de la convocatoria'))}</label><input type="text" id="evCod" autocomplete="off" spellcheck="false" placeholder="18-4-1FF-1-K7Q2" value="${esc(E.cod)}"><p class="help">${esc(t('Te lo da el profesorado, o llega dentro del enlace que te ha enviado.'))}</p></div>
+    <div id="evCodInfo" aria-live="polite"></div></div>
+    <div class="card"><h3>${esc(t('Tus datos'))}</h3>
+    <div class="grid2"><div class="field"><label for="evAp">${esc(t('Apellidos'))}</label><input type="text" id="evAp" autocomplete="family-name" value="${esc(E.a.apellidos)}"></div><div class="field"><label for="evNo">${esc(t('Nombre'))}</label><input type="text" id="evNo" autocomplete="given-name" value="${esc(E.a.nombre)}"></div>
+    <div class="field"><label for="evGr">${esc(t('Grupo (opcional)'))}</label><input type="text" id="evGr" autocomplete="off" value="${esc(E.a.grupo)}"></div><div class="field"><label for="evId">${esc(t('Identificador de estudiante (opcional)'))}</label><input type="text" id="evId" autocomplete="off" value="${esc(E.a.id)}"></div></div>
+    <p class="help">${esc(t('El orden de las preguntas depende de tu nombre: escríbelo igual que en la lista del profesorado.'))}</p>
+    ${S.caso && S.caso.txt.trim() ? `<label class="fa-chk" style="margin:10px 0"><input type="checkbox" id="evAdj" ${E.adj ? 'checked' : ''}> <span>${esc(t('Adjuntar mi caso práctico ({0} palabras) al fichero para que el profesorado lo evalúe', nf(wc(S.caso.txt))))}</span></label>` : ''}
+    <label class="fa-chk" style="margin:10px 0"><input type="checkbox" id="evOk" ${E.ok ? 'checked' : ''}> <span>${esc(t('Entiendo que el fichero contendrá mi nombre, mis respuestas y el tiempo dedicado a cada pregunta, y que se lo entregaré solo al profesorado.'))}</span></label>
+    <div class="actions"><button class="btn btn-primary btn-big" id="evStart" type="button" disabled>${ico('play')}<span>${esc(t('Comenzar la evaluación'))}</span></button></div></div>`;
+  evCheck();
+}
+function evCheck() {
+  const E = evaE(), c = NU.parseConv(E.cod), info = $('evCodInfo'); if (!info) return;
+  const total = c ? NU.examenIds(ITEMS, c, 'x').length : 0;
+  info.innerHTML = !E.cod.trim() ? '' : c ? `<p class="okbox">${esc(t('Convocatoria válida: {0} preguntas de las unidades {1}, {2} opciones por pregunta.', total, c.units.join(', '), c.k))} ${esc(c.rev ? t('Al terminar verás tu corrección.') : t('Al terminar solo recibirás un comprobante: la nota la da el profesorado.'))}</p>` : `<p class="aviso">${esc(t('Ese código no es válido. Revisa que lo has copiado entero (tiene cinco partes separadas por guiones).'))}</p>`;
+  $('evStart').disabled = !(c && E.a.apellidos.trim() && E.a.nombre.trim() && E.ok);
+}
+function evEmpieza() {
+  const E = evaE(), c = NU.parseConv(E.cod); if (!c) return;
+  E.conv = c; E.cod = c.codigo; E.ids = NU.examenIds(ITEMS, c, evaClave(E.a)); E.resp = {}; E.i = 0; E.ini = Date.now(); E.stage = 'examen'; E.file = null;
+  guarda(); pintaEval();
+}
+function pintaExamen() {
+  const E = evaE(); $('evalApp').innerHTML = `<div class="card fa-evbar"><div class="fa-evbar-in"><div id="evBar" aria-live="off"></div><div class="fa-clock"><span id="evClockBox"></span><button class="btn btn-ghost btn-sm" id="evClockTg" type="button">${esc(E.hideClock ? t('Mostrar el reloj') : t('Ocultar el reloj'))}</button></div></div>
+    <nav class="fa-pal" id="evPal" aria-label="${esc(t('Preguntas'))}"></nav></div>
+    <div class="card" id="evQ"></div>
+    <details class="card fa-det" id="evEst"><summary>${esc(t('¿Contestar o dejar en blanco?'))}</summary><div id="evEstTxt"></div></details>
+    <p class="help">${esc(t('Atajos: A–D eligen opción · 1, 2, 3 indican seguridad · F marca para revisar · 0 deja en blanco · N siguiente · P anterior.'))}</p>`;
+  pintaPregEval(); evRefresca(); $('evQ').querySelector('legend').focus({preventScroll: true});
+  const tic = () => { if (!$('evClockBox')) return; if (step !== 6) { _tq = Date.now(); return; } evTick(); const tot = Object.values(E.resp).reduce((s, r) => s + (r.ms || 0), 0) / 1000; $('evClockBox').textContent = E.hideClock ? '' : '⏱ ' + mmss(tot); }; tic(); _clk = setInterval(tic, 1000);
+}
+function evRefresca() {
+  const E = evaE(), c = evCuenta(), N = E.ids.length, k = E.conv.k, um = Math.round(NU.umbralContestar(k) * 1000) / 10;
+  $('evBar').innerHTML = `<b>${esc(t('{0} de {1} contestadas', c.ans, N))}</b> · ${esc(t('{0} en blanco', c.blank))} · ${esc(t('{0} sin tocar', c.todo))}${c.fl ? ` · ${esc(t('{0} marcadas', c.fl))}` : ''}<div class="fa-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${N}" aria-valuenow="${c.ans + c.blank}" aria-label="${esc(t('Avance'))}"><span style="width:${(c.ans + c.blank) / N * 100}%"></span></div>`;
+  $('evPal').innerHTML = E.ids.map((id, j) => { const s = evEstado(id), r = E.resp[id] || {}, nm = {ans: t('contestada'), blank: t('en blanco'), todo: t('sin tocar')}[s]; return `<button type="button" class="${s}${r.fl ? ' fl' : ''}" data-q="${j}" ${j === E.i ? 'aria-current="true"' : ''} aria-label="${esc(t('Pregunta {0}: {1}', j + 1, nm + (r.fl ? ', ' + t('marcada') : '')))}">${j + 1}</button>`; }).join('');
+  $('evEstTxt').innerHTML = `<p>${esc(t('Con {0} opciones, cada error resta 1/{0} de pregunta y las respuestas en blanco no restan: contestar compensa si crees tener más de un {1} % de probabilidad de acertar.', k, um))}</p>
+    <p class="help">${c.azar ? esc(t('Has marcado «Lo adivino» en {0} preguntas contestadas. Con esta fórmula contestar al azar no resta de media, pero hace tu nota más variable: si puedes descartar una opción, compensa claramente.', c.azar)) : esc(t('Cuando marques «Lo adivino» en alguna pregunta, aquí verás cuántas llevas.'))}</p>`;
+  $('evPal').querySelector('[aria-current]')?.scrollIntoView({block: 'nearest', inline: 'center'});
+}
+function pintaPregEval() {
+  const E = evaE(), id = E.ids[E.i], it = itemPorId(id), x = txOf(it), r = E.resp[id] || {}, N = E.ids.length, ord = NU.baraja(4, `${E.conv.seed}|${evaClave(E.a)}|${id}`), ultima = E.i === N - 1;
+  $('evQ').innerHTML = `<p class="fa-meta"><span class="fa-chip">${esc(t('Pregunta {0} de {1}', E.i + 1, N))}</span></p>
+    <fieldset class="fa-fs"><legend class="fa-enun" tabindex="-1">${esc(x[0])}</legend>${ord.map((o, j) => `<label class="fa-opc"><input type="radio" name="op" value="${o}" ${r.o === o ? 'checked' : ''}><span class="fa-let">${LETRAS[j]}</span><span>${esc(x[1 + o])}</span></label>`).join('')}</fieldset>
+    <fieldset class="fa-fs fa-conf"><legend>${esc(t('¿Qué seguridad tienes? (opcional)'))}</legend><div class="fa-segs">${CONF.map(([k, l]) => `<label class="fa-seg"><input type="radio" name="cf" value="${k}" ${r.cf === k ? 'checked' : ''}><span>${esc(t(l))}</span></label>`).join('')}</div></fieldset>
+    <div class="actions"><button class="btn btn-ghost" id="evPrev" type="button" ${E.i ? '' : 'disabled'}>${ico('left')}<span>${esc(t('Anterior'))}</span></button><button class="btn btn-ghost" id="evFl" type="button" aria-pressed="${!!r.fl}">${ico('bookmark')}<span>${esc(t('Marcar para revisar'))}</span></button><button class="btn btn-ghost" id="evBl" type="button" aria-pressed="${!!r.b && r.o == null}">${esc(t('Dejar en blanco'))}</button><button class="btn btn-primary" id="evNext" type="button"><span>${esc(ultima ? t('Revisar y entregar') : t('Siguiente'))}</span>${ico('right')}</button></div>`;
+}
+function evVe(j) { const E = evaE(); evTick(); E.i = Math.max(0, Math.min(E.ids.length - 1, j)); _tq = Date.now(); guarda(); pintaPregEval(); evRefresca(); $('evQ').querySelector('legend').focus({preventScroll: true}); }
+function evElige(o) {
+  const E = evaE(), id = E.ids[E.i], r = E.resp[id] || (E.resp[id] = {}); r.o = o; r.b = false; guarda(); evRefresca();
+  const rad = $('evQ').querySelector(`input[name=op][value="${o}"]`); if (rad) rad.checked = true;
+}
+function evConf(k) { const E = evaE(), r = E.resp[E.ids[E.i]] || (E.resp[E.ids[E.i]] = {}); r.cf = k; guarda(); evRefresca(); const rad = $('evQ').querySelector(`input[name=cf][value="${k}"]`); if (rad) rad.checked = true; }
+function evFlag() { const E = evaE(), r = E.resp[E.ids[E.i]] || (E.resp[E.ids[E.i]] = {}); r.fl = !r.fl; guarda(); $('evFl').setAttribute('aria-pressed', !!r.fl); evRefresca(); }
+function evBlanco() { const E = evaE(), r = E.resp[E.ids[E.i]] || (E.resp[E.ids[E.i]] = {}); r.o = null; r.b = true; r.cf = ''; guarda(); pintaPregEval(); evRefresca(); $('evBl').focus(); }
+function pintaRevisa() {
+  const E = evaE(), c = evCuenta(), N = E.ids.length, lista = (f, tit) => { const v = E.ids.map((id, j) => [id, j]).filter(([id]) => f(id)); return v.length ? `<p><b>${esc(tit)}</b></p><div class="fa-pal">${v.map(([, j]) => `<button type="button" data-q="${j}" class="${evEstado(E.ids[j])}${(E.resp[E.ids[j]] || {}).fl ? ' fl' : ''}">${j + 1}</button>`).join('')}</div>` : ''; };
+  $('evalApp').innerHTML = `<div class="card"><h3>${esc(t('Revisa antes de entregar'))}</h3>
+    <div class="fa-stats"><div><b>${c.ans}</b><span>${esc(t('contestadas'))}</span></div><div><b>${c.blank}</b><span>${esc(t('en blanco'))}</span></div><div><b>${c.todo}</b><span>${esc(t('sin tocar'))}</span></div><div><b>${c.fl}</b><span>${esc(t('marcadas'))}</span></div></div>
+    ${lista(id => evEstado(id) === 'todo', t('Sin tocar (se entregarán en blanco). Pulsa una para volver a ella:'))}${lista(id => (E.resp[id] || {}).fl, t('Marcadas para revisar:'))}
+    <p class="help">${esc(t('Al entregar se genera el fichero con tu nombre y no se puede cambiar. Las preguntas sin tocar cuentan como en blanco y no restan.'))}</p>
+    <div class="actions"><button class="btn btn-ghost" id="evVuelve" type="button">${ico('left')}<span>${esc(t('Volver a las preguntas'))}</span></button><button class="btn btn-primary btn-big" id="evEntrega" type="button">${ico('check')}<span>${esc(t('Entregar y generar el fichero'))}</span></button></div></div>`;
+}
+async function evEntrega() {
+  evTick(); const E = evaE(), c = E.conv;
+  const resp = E.ids.map(id => { const r = E.resp[id] || {}; return {i: id, o: r.o == null ? null : r.o, cf: r.o == null ? '' : (r.cf || ''), ms: Math.round(r.ms || 0), fl: r.fl ? 1 : 0}; });
+  const f = {formato: FORMATO_EVAL, app: APP_NAME, curso: CURSO.codigo, conv: {codigo: c.codigo}, alumno: {apellidos: E.a.apellidos.trim(), nombre: E.a.nombre.trim(), grupo: E.a.grupo.trim(), id: E.a.id.trim()}, ids: E.ids, resp, ini: E.ini, fin: Date.now(), ms: resp.reduce((s, r) => s + r.ms, 0), lang: LANG, caso: E.adj && S.caso.txt.trim() ? {tit: S.caso.tit, txt: S.caso.txt} : null};
+  f.sello = await sha256(canon(f)); E.file = f; E.stage = 'fin'; await guardaYa(); evDescarga(); pintaEval();
+}
+const evNombreFichero = f => `evaluacion_${slugN(f.alumno.apellidos)}_${slugN(f.alumno.nombre)}_${f.conv.codigo.replace(/[^A-Z0-9]+/g, '')}.json`;
+const evDescarga = () => { const f = evaE().file; if (f) dl(evNombreFichero(f), JSON.stringify(f), 'application/json'); };
+function pintaFinEval() {
+  const E = evaE(), f = E.file, c = NU.parseConv(f.conv.codigo) || E.conv;
+  let res = '';
+  if (c && c.rev) {
+    const r = NU.corrigeEval(f, ITEMS, c.k);
+    res = `<div class="card"><h3>${esc(t('Tu corrección'))}</h3><div class="fa-stats"><div><b>${r.c}</b><span>${esc(t('correctas'))}</span></div><div><b>${r.i}</b><span>${esc(t('incorrectas'))}</span></div><div><b>${r.b}</b><span>${esc(t('en blanco'))}</span></div><div class="fa-nota"><b>${fmt2(r.nota)}</b><span>${esc(t('nota sobre 10'))}</span></div></div>
+      <p class="fa-formula"><code class="fa-code">((${r.c} − ${r.i} / ${c.k}) / ${r.n}) · 10 = ${fmt2(r.nota)}</code></p><p class="help">${esc(t('Es la nota del test con la fórmula de la guía. La nota definitiva la fija el profesorado.'))}</p>
+      ${r.filas.map((q, j) => { const it = itemPorId(q.id), x = txOf(it), est = q.o == null ? 'blanco' : q.ok ? 'ok' : 'mal'; return `<details class="fa-exp fa-simq ${est}"><summary>${j + 1}. ${esc(x[0])} — ${esc(est === 'ok' ? t('Correcta') : est === 'mal' ? t('Incorrecta') : t('En blanco'))}</summary><p>${esc(t('Tu respuesta: {0}', q.o == null ? '—' : x[1 + q.o]))}</p><p>${esc(t('Respuesta correcta: {0}', x[1 + q.c]))}</p><p class="help">${esc(x[5])}</p></details>`; }).join('')}</div>`;
+  }
+  $('evalApp').innerHTML = `<div class="card"><div class="okbox" style="margin:0 0 12px"><b>${esc(t('Entrega generada'))}</b> — ${esc(t('Entrégale este fichero al profesorado tal cual (no lo abras ni lo edites):'))}</div>
+    <p><code class="fa-code">${esc(evNombreFichero(f))}</code></p>
+    <p>${esc(t('Sello de comprobación: {0}', sello4(f.sello)))} <span class="help">${esc(t('Si alguien cambia el fichero después, el panel del profesorado lo detecta.'))}</span></p>
+    <div class="actions"><button class="btn btn-primary" id="evRedl" type="button">${ico('download')}<span>${esc(t('Descargar de nuevo el fichero'))}</span></button><button class="btn btn-ghost" id="evNueva" type="button">${ico('refresh')}<span>${esc(t('Empezar otra evaluación'))}</span></button></div>
+    ${f.caso ? `<p class="help">${esc(t('El fichero incluye tu caso práctico.'))}</p>` : ''}</div>${res}`;
+}
+let _nuevaEv = 0;
+const evDeCodigo = cod => { const E = evaE(); if (E.stage === 'datos' || E.stage === 'fin') { S.eva = {...EVA0(), cod: String(cod || '').toUpperCase()}; } };
+
+$('evalApp').addEventListener('input', e => {
+  const E = evaE(), id = e.target.id; if (E.stage !== 'datos') return;
+  if (id === 'evCod') E.cod = e.target.value.trim().toUpperCase(); else if (id === 'evAp') E.a.apellidos = e.target.value; else if (id === 'evNo') E.a.nombre = e.target.value; else if (id === 'evGr') E.a.grupo = e.target.value; else if (id === 'evId') E.a.id = e.target.value; else return;
+  guarda(); evCheck();
+});
+$('evalApp').addEventListener('change', e => {
+  const E = evaE(), tg = e.target;
+  if (E.stage === 'datos') { if (tg.id === 'evOk') E.ok = tg.checked; else if (tg.id === 'evAdj') E.adj = tg.checked; guarda(); evCheck(); return; }
+  if (E.stage !== 'examen') return;
+  if (tg.name === 'op') evElige(+tg.value); else if (tg.name === 'cf') evConf(tg.value);
+});
+$('evalApp').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const E = evaE();
+  if (b.id === 'evStart') evEmpieza();
+  else if (b.dataset.q != null) { E.stage = 'examen'; E.i = +b.dataset.q; guarda(); pintaEval(); }
+  else if (b.id === 'evPrev') evVe(E.i - 1);
+  else if (b.id === 'evNext') { if (E.i < E.ids.length - 1) evVe(E.i + 1); else { evTick(); E.stage = 'revisa'; guarda(); pintaEval(); window.scrollTo({top: 0}); } }
+  else if (b.id === 'evFl') evFlag();
+  else if (b.id === 'evBl') evBlanco();
+  else if (b.id === 'evClockTg') { E.hideClock = !E.hideClock; b.textContent = E.hideClock ? t('Mostrar el reloj') : t('Ocultar el reloj'); guarda(); }
+  else if (b.id === 'evVuelve') { E.stage = 'examen'; pintaEval(); }
+  else if (b.id === 'evEntrega') { b.disabled = true; evEntrega(); }
+  else if (b.id === 'evRedl') evDescarga();
+  else if (b.id === 'evNueva') { if (Date.now() - _nuevaEv > 4000) { _nuevaEv = Date.now(); toast(t('Pulsa otra vez en 4 segundos para empezar de nuevo: el fichero ya entregado no se borra de tu carpeta de descargas')); return; } S.eva = EVA0(); guarda(); pintaEval(); }
+});
+document.addEventListener('keydown', e => {
+  if (step !== 6 || !S.eva || S.eva.stage !== 'examen' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const tg = e.target, escribe = tg.tagName === 'TEXTAREA' || (tg.tagName === 'INPUT' && tg.type !== 'radio' && tg.type !== 'checkbox'); if (escribe) return;
+  const E = S.eva, k = e.key.toLowerCase(), ord = NU.baraja(4, `${E.conv.seed}|${evaClave(E.a)}|${E.ids[E.i]}`);
+  if ('abcd'.includes(k) && k.length === 1) { evElige(ord['abcd'.indexOf(k)]); e.preventDefault(); }
+  else if (['1', '2', '3'].includes(k)) { evConf(CONF[+k - 1][0]); e.preventDefault(); }
+  else if (k === 'f') { evFlag(); e.preventDefault(); } else if (k === '0') { evBlanco(); e.preventDefault(); }
+  else if (k === 'n' || (k === 'arrowright' && tg.type !== 'radio')) { $('evNext').click(); e.preventDefault(); }
+  else if (k === 'p' || (k === 'arrowleft' && tg.type !== 'radio')) { evVe(E.i - 1); e.preventDefault(); }
+});
+$('btnEval').onclick = () => go(6);
+
+/* ═══════════ PROFESORADO: contraseña, cifrado y sesión ═══════════ */
+let PROF = null, PKEY = null, PTAB = 'lote', ultimaAct = Date.now();
+const PROF0 = () => ({evals: [], gr: {}, convs: [], pesos: {}, demo: false});
+const CRY = !!(window.crypto && crypto.subtle);
+const _te = new TextEncoder(), _td = new TextDecoder();
+const b64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function claveDe(pw, salt, iter) { const base = await crypto.subtle.importKey('raw', _te.encode(pw), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']); }
+async function sellaCifra(key, obj) { const iv = crypto.getRandomValues(new Uint8Array(12)); return {iv: b64(iv), ct: b64(new Uint8Array(await crypto.subtle.encrypt({name: 'AES-GCM', iv}, key, _te.encode(JSON.stringify(obj)))))}; }
+async function abreCifra(key, b) { return JSON.parse(_td.decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(b.iv)}, key, unb64(b.ct)))); }
+let _gp; function guardaProf() { clearTimeout(_gp); _gp = setTimeout(guardaProfYa, 300); }
+async function guardaProfYa() { clearTimeout(_gp); if (!PROF || !PKEY) return; S.profSeal = await sellaCifra(PKEY, PROF); await guardaYa(); }
+const intentos = () => { try { return JSON.parse(localStorage.getItem(APP + '_pf') || '{}'); } catch { return {}; } };
+const bloquea = () => { PROF = null; PKEY = null; $('mAlu').classList.remove('on'); if (step === 5) pintaProf(); };
+['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, () => { ultimaAct = Date.now(); }, true));
+setInterval(() => { if (PROF && Date.now() - ultimaAct > IDLE_MS) { bloquea(); toast(t('Panel bloqueado por inactividad')); } }, 5000);
+
+function pintaLock() {
+  const L = $('profLock');
+  if (!CRY) { L.innerHTML = `<h3>${esc(t('Panel del profesorado'))}</h3><p class="aviso">${esc(t('Este navegador no permite cifrar (necesita una página segura https). Abre la app desde su dirección de Internet.'))}</p>`; return; }
+  if (!S.profAuth) {
+    L.innerHTML = `<h3>${esc(t('Crea la contraseña del panel'))}</h3><p>${esc(t('Protege el panel y cifra en este navegador los nombres, respuestas y notas de tu alumnado. No se envía a ningún sitio.'))}</p>
+      <p class="aviso">${esc(t('Si la olvidas no se puede recuperar: tendrás que borrar los datos del panel y volver a cargar los ficheros. Guarda los CSV de notas fuera del navegador.'))}</p>
+      <div class="grid2"><div class="field"><label for="pw1">${esc(t('Contraseña (mínimo 8 caracteres)'))}</label><input type="password" id="pw1" autocomplete="new-password"></div><div class="field"><label for="pw2">${esc(t('Repite la contraseña'))}</label><input type="password" id="pw2" autocomplete="new-password"></div></div>
+      <div class="actions"><button class="btn btn-primary" id="btnPwCrea" type="button">${ico('key')}<span>${esc(t('Crear contraseña y entrar'))}</span></button></div><p class="help" id="pwEst" role="status"></p>`;
+  } else {
+    L.innerHTML = `<h3>${esc(t('Entrar al panel del profesorado'))}</h3>
+      <div class="field" style="max-width:360px"><label for="pwIn">${esc(t('Contraseña'))}</label><input type="password" id="pwIn" autocomplete="current-password"></div>
+      <div class="actions"><button class="btn btn-primary" id="btnPwEntra" type="button">${ico('key')}<span>${esc(t('Entrar'))}</span></button><button class="btn btn-ghost btn-sm" id="btnPwOlvido" type="button">${esc(t('He olvidado la contraseña'))}</button></div><p class="help" id="pwEst" role="status"></p>`;
+  }
+}
+let _olv = 0;
+$('profLock').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const est = $('pwEst');
+  if (b.id === 'btnPwCrea') {
+    const a = $('pw1').value, c = $('pw2').value; if (a.length < 8) { est.textContent = t('La contraseña necesita al menos 8 caracteres.'); return; } if (a !== c) { est.textContent = t('Las dos contraseñas no coinciden.'); return; }
+    b.disabled = true; est.innerHTML = '<span class="spin"></span> ' + esc(t('Preparando el cifrado…'));
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iter = 250000, key = await claveDe(a, salt, iter);
+    S.profAuth = {salt: b64(salt), iter, check: await sellaCifra(key, {ok: 1})}; PKEY = key; PROF = PROF0(); ultimaAct = Date.now(); await guardaProfYa(); pintaProf();
+  } else if (b.id === 'btnPwEntra') await entraProf();
+  else if (b.id === 'btnPwOlvido') {
+    if (Date.now() - _olv > 5000) { _olv = Date.now(); est.textContent = t('Pulsa otra vez en 5 segundos para borrar la contraseña y todos los datos del panel (esto no se puede deshacer).'); return; }
+    delete S.profAuth; delete S.profSeal; PROF = null; PKEY = null; localStorage.removeItem(APP + '_pf'); await guardaYa(); pintaProf(); toast(t('Datos del panel borrados. Crea una contraseña nueva.'));
+  }
+});
+$('profLock').addEventListener('keydown', e => { if (e.key === 'Enter') { if (e.target.id === 'pwIn') entraProf(); else if (e.target.id === 'pw2') $('btnPwCrea').click(); } });
+async function entraProf() {
+  const est = $('pwEst'), I = intentos(), esp = (I.hasta || 0) - Date.now(); if (esp > 0) { est.textContent = t('Demasiados intentos. Espera {0} s.', Math.ceil(esp / 1000)); return; }
+  est.innerHTML = '<span class="spin"></span> ' + esc(t('Comprobando…'));
+  try { const a = S.profAuth, key = await claveDe($('pwIn').value, unb64(a.salt), a.iter); await abreCifra(key, a.check); PKEY = key; PROF = {...PROF0(), ...(S.profSeal ? await abreCifra(key, S.profSeal) : {})}; localStorage.removeItem(APP + '_pf'); ultimaAct = Date.now(); pintaProf(); }
+  catch { const n = (I.n || 0) + 1; localStorage.setItem(APP + '_pf', JSON.stringify({n, hasta: n >= 3 ? Date.now() + Math.min(60, 2 ** (n - 3)) * 1000 : 0})); est.textContent = n >= 3 ? t('Contraseña incorrecta. Espera unos segundos antes de volver a probar.') : t('Contraseña incorrecta.'); }
+}
+$('btnBloquear').onclick = () => { bloquea(); toast(t('Panel bloqueado')); };
+
+const TABS = [['lote', 'Evaluación en lote'], ['conv', 'Convocatorias'], ['anal', 'Analítica de preguntas'], ['banco', 'Banco y guía']];
+function pintaProf() {
+  const bloq = !PROF; $('profLock').hidden = !bloq; $('profPanel').hidden = bloq; if (bloq) return pintaLock();
+  $('profTabs').innerHTML = TABS.map(([k, l]) => `<button type="button" data-tab="${k}" aria-pressed="${PTAB === k}">${esc(t(l))}</button>`).join('');
+  $$('#profPanel [data-pane]').forEach(p => { p.hidden = p.dataset.pane !== PTAB; });
+  ({lote: pintaLote, conv: pintaConv, anal: pintaAnal, banco: pintaProfGuia})[PTAB]();
+}
+$('profTabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (!b) return; PTAB = b.dataset.tab; pintaProf(); });
+const pintaProfGuia = () => { $('profGuia').innerHTML = `<h3>${esc(t('Qué propone revisar el análisis de la guía docente'))}</h3><ul class="fa-ul">${['g1', 'g2', 'g3', 'g4', 'g5', 'g6'].map(k => `<li>${esc(t('guia.' + k))}</li>`).join('')}</ul>`; };
+
+/* ═══════════ PROFESORADO: convocatorias ═══════════ */
+let CV = {units: [1, 2, 3, 4, 5, 6, 7, 8, 9], seed: uid().toUpperCase().slice(0, 4)};
+const enlaceConv = cod => location.href.split(/[?#]/)[0] + '?conv=' + cod;
+const convLeida = () => ({N: Math.max(1, Math.min(36, +$('convN').value || 18)), k: Math.max(2, Math.min(6, +$('convK').value || 4)), units: CV.units, rev: $('convRev').checked, seed: CV.seed});
+function pintaConv() {
+  $('convU').innerHTML = UNIDADES.map(x => `<button type="button" data-u="${x.u}" aria-pressed="${CV.units.includes(x.u)}" title="${esc(nombreU(x.u))}">U${x.u}</button>`).join('');
+  pintaConvOut();
+  const ent = c => PROF.evals.filter(e => e.conv.codigo === c).length;
+  $('convLista').innerHTML = `<h3>${esc(t('Mis convocatorias'))}</h3>` + (PROF.convs.length ? `<div class="table-wrap"><table><thead><tr><th>${esc(t('Nombre'))}</th><th>${esc(t('Código'))}</th><th>${esc(t('Entregas'))}</th><th></th></tr></thead><tbody>${PROF.convs.map((c, i) => `<tr><td><b>${esc(c.tit || '—')}</b><br><small class="muted">${esc(fecha(c.creada))}</small></td><td><code class="fa-code">${esc(c.cod)}</code></td><td>${ent(c.cod)}</td><td><div class="actions" style="margin:0"><button class="btn btn-ghost btn-sm" type="button" data-cl="${i}">${esc(t('Copiar enlace'))}</button><button class="btn btn-ghost btn-sm" type="button" data-cv="${i}">${esc(t('Ver entregas'))}</button><button class="btn btn-ghost btn-sm" type="button" data-cq="${i}">${esc(t('Quitar'))}</button></div></td></tr>`).join('')}</tbody></table></div>` : `<p class="empty">${esc(t('Aún no has guardado ninguna convocatoria.'))}</p>`);
+}
+function pintaConvOut() {
+  const c = convLeida(), cod = NU.codigoConv(c), ids = NU.examenIds(ITEMS, {...c, N: c.N}, 'x'), por = {}; ids.forEach(id => { const u = itemPorId(id).u; por[u] = (por[u] || 0) + 1; });
+  if (!c.units.length) { $('convOut').innerHTML = `<p class="aviso">${esc(t('Elige al menos una unidad.'))}</p>`; return; }
+  $('convOut').innerHTML = `<div class="fa-conv"><p>${esc(t('Se sortearán {0} preguntas', ids.length))}${ids.length < c.N ? ` <span class="fa-chip aviso">${esc(t('las unidades elegidas solo tienen {0}', ids.length))}</span>` : ''}: ${Object.keys(por).map(u => `<span class="fa-chip">U${u} × ${por[u]}</span>`).join(' ')}</p>
+    <div class="field"><label for="convCod">${esc(t('Código para el alumnado'))}</label><div class="fa-copyrow"><input type="text" id="convCod" readonly value="${esc(cod)}"><button class="btn btn-ghost btn-sm" type="button" id="convCopCod">${ico('copy')}<span>${esc(t('Copiar'))}</span></button></div></div>
+    <div class="field"><label for="convLink">${esc(t('Enlace directo (abre la app con el código ya puesto)'))}</label><div class="fa-copyrow"><input type="text" id="convLink" readonly value="${esc(enlaceConv(cod))}"><button class="btn btn-ghost btn-sm" type="button" id="convCopLink">${ico('copy')}<span>${esc(t('Copiar'))}</span></button></div></div>
+    <div class="actions"><button class="btn btn-primary" type="button" id="convGuarda">${ico('save')}<span>${esc(t('Guardar en mi lista'))}</span></button><button class="btn btn-ghost" type="button" id="convSorteo">${ico('refresh')}<span>${esc(t('Cambiar el sorteo'))}</span></button><button class="btn btn-ghost" type="button" id="convPrueba">${ico('play')}<span>${esc(t('Probar como alumno'))}</span></button></div></div>`;
+}
+$('convU').addEventListener('click', e => { const b = e.target.closest('[data-u]'); if (!b) return; const u = +b.dataset.u, s = new Set(CV.units); s.has(u) ? s.delete(u) : s.add(u); CV.units = [...s].sort((a, b) => a - b); pintaConv(); });
+['convN', 'convK', 'convRev'].forEach(id => $(id).addEventListener('input', pintaConvOut));
+$('convOut').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const c = convLeida(), cod = NU.codigoConv(c);
+  if (b.id === 'convCopCod') copia(cod); else if (b.id === 'convCopLink') copia(enlaceConv(cod));
+  else if (b.id === 'convSorteo') { CV.seed = uid().toUpperCase().slice(0, 4); pintaConvOut(); }
+  else if (b.id === 'convGuarda') { if (PROF.convs.some(x => x.cod === cod)) return toast(t('Esa convocatoria ya está en tu lista')); PROF.convs.unshift({cod, tit: $('convTit').value.trim(), creada: Date.now()}); guardaProfYa(); pintaConv(); toast(t('Convocatoria guardada')); }
+  else if (b.id === 'convPrueba') { if (S.eva && (S.eva.stage === 'examen' || S.eva.stage === 'revisa')) return toast(t('Ya tienes una evaluación en curso en este navegador')); evDeCodigo(cod); go(6); }
+});
+$('convLista').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.cl != null) copia(enlaceConv(PROF.convs[+b.dataset.cl].cod));
+  else if (b.dataset.cv != null) { PTAB = 'lote'; pintaProf(); $('evalC').value = PROF.convs[+b.dataset.cv].cod; pintaLote(); }
+  else if (b.dataset.cq != null) { PROF.convs.splice(+b.dataset.cq, 1); guardaProfYa(); pintaConv(); }
+});
+
+/* ═══════════ PROFESORADO: evaluación en lote ═══════════ */
+let ORD = {col: 'al', dir: 1}, LISTA = [], POS = 0, IA_PARAR = false;
+const FILTROS = [['todas', 'Todas las entregas'], ['avisos', 'Con avisos'], ['pend', 'Caso pendiente de evaluar'], ['sincaso', 'Sin caso práctico'], ['bajo', 'Test por debajo de 5']];
+const AV_TXT = {sello: 'fichero modificado después de generarse', rapido: 'respuestas muy rápidas (menos de 3 s por pregunta)', patron: 'siempre la misma opción', desconocidas: 'preguntas que no son de este banco', sim: 'errores muy coincidentes con otra entrega'};
+function limpiaTxt(s, max) { return String(s ?? '').slice(0, max); }
+/* valida y sanea un fichero de evaluación del alumnado; devuelve {e} o {error} */
+async function validaEval(j, nombre) {
+  if (!j || j.formato !== FORMATO_EVAL) return {error: 'no es un fichero de evaluación de esta app'};
+  const c = NU.parseConv(j.conv && j.conv.codigo); if (!c) return {error: 'el código de convocatoria no es válido'};
+  const a = j.alumno || {}, ap = limpiaTxt(a.apellidos, 80).trim(), no = limpiaTxt(a.nombre, 80).trim(); if (!ap || !no) return {error: 'faltan el nombre o los apellidos'};
+  if (!Array.isArray(j.ids) || !Array.isArray(j.resp) || j.ids.length > 200 || j.resp.length > 200) return {error: 'las respuestas no tienen el formato esperado'};
+  const {sello, ...resto} = j, selloOk = typeof sello === 'string' && sello === await sha256(canon(resto));
+  const e = {key: evaClave({apellidos: ap, nombre: no}) + '|' + c.codigo, alumno: {apellidos: ap, nombre: no, grupo: limpiaTxt(a.grupo, 40), id: limpiaTxt(a.id, 40)}, conv: {codigo: c.codigo}, ids: j.ids.map(x => limpiaTxt(x, 20)),
+    resp: j.resp.map(r => ({i: limpiaTxt(r.i, 20), o: r.o == null ? null : +r.o, cf: limpiaTxt(r.cf, 8), ms: Math.max(0, +r.ms || 0), fl: r.fl ? 1 : 0})), ini: +j.ini || 0, fin: +j.fin || 0, ms: Math.max(0, +j.ms || 0), lang: limpiaTxt(j.lang, 2),
+    caso: j.caso && typeof j.caso.txt === 'string' ? {tit: limpiaTxt(j.caso.tit, 200), txt: limpiaTxt(j.caso.txt, 200000)} : null, sello: limpiaTxt(sello, 64), selloOk, fichero: limpiaTxt(nombre, 120)};
+  return {e};
+}
+async function importaEval(files) {
+  const log = $('evalLog'), add = (cls, m) => { const li = document.createElement('li'); li.className = cls; li.textContent = m; log.appendChild(li); };
+  log.innerHTML = ''; let ok = 0;
+  if (PROF.demo) { PROF.evals = []; PROF.gr = {}; PROF.demo = false; }
+  for (const f of [...files].filter(f => /\.json$/i.test(f.name) || f.type === 'application/json')) {
+    if (f.size > 8e6) { add('mal', `${f.name}: ${t('demasiado grande')}`); continue; }
+    let j; try { j = JSON.parse(await f.text()); } catch { add('mal', `${f.name}: ${t('no es un JSON válido')}`); continue; }
+    const r = await validaEval(j, f.name); if (r.error) { add('mal', `${f.name}: ${t(r.error)}`); continue; }
+    const e = r.e, i = PROF.evals.findIndex(x => x.key === e.key);
+    if (i >= 0) { const v = PROF.evals[i]; if (v.sello === e.sello) { add('aviso', `${f.name}: ${t('repetido, ya estaba cargado')}`); continue; } if (e.fin >= v.fin) { PROF.evals[i] = e; add('aviso', `${f.name}: ${t('sustituye a la entrega anterior de {0}', e.alumno.nombre + ' ' + e.alumno.apellidos)}`); ok++; } else add('aviso', `${f.name}: ${t('ya había una entrega posterior de {0}: se ignora', e.alumno.nombre + ' ' + e.alumno.apellidos)}`); continue; }
+    PROF.evals.push(e); ok++; add(e.selloOk ? 'ok' : 'aviso', `${f.name}: ${e.selloOk ? '' : '⚠ ' + t(AV_TXT.sello) + ' · '}${e.alumno.apellidos}, ${e.alumno.nombre}`);
+  }
+  const l = document.createElement('li'); l.className = 'tot'; l.textContent = t('{0} entregas añadidas', ok); log.prepend(l);
+  await guardaProfYa(); pintaLote();
+}
+const dz = $('dz');
+dz.onclick = () => $('impEval').click(); dz.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('impEval').click(); } };
+['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('on'); }));
+['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('on'); }));
+dz.addEventListener('drop', e => importaEval(e.dataTransfer.files));
+$('impEval').onchange = e => { const f = [...e.target.files]; e.target.value = ''; importaEval(f); };
+$('btnEvalDir').onclick = () => $('impEvalDir').click();
+$('impEvalDir').onchange = e => { const f = [...e.target.files]; e.target.value = ''; importaEval(f); };
+
+function filasEval() {
+  const sel = $('evalC').value, q = norm($('evalQ').value), fl = $('evalF').value, sims = {};
+  const grupos = {}; PROF.evals.forEach(e => { (grupos[e.conv.codigo] = grupos[e.conv.codigo] || []).push(e); });
+  const pares = []; Object.values(grupos).forEach(g => { const al = g.map(e => ({key: e.key, ans: Object.fromEntries(NU.corrigeEval(e, ITEMS, 4).filas.map(f => [f.id, {o: f.o, ok: f.ok}]))})); NU.similitud(al).forEach(p => { pares.push(p); sims[p.a] = (sims[p.a] || 0) + 1; sims[p.b] = (sims[p.b] || 0) + 1; }); });
+  let rows = PROF.evals.map(e => { const cf = NU.parseConv(e.conv.codigo) || {k: 4}, r = NU.corrigeEval(e, ITEMS, cf.k), g = PROF.gr[e.key] || {}, caso = g.ov != null && g.ov !== '' ? +g.ov : NU.notaCaso(g.rub, PROF.pesos), av = NU.avisosEval(r, e.ms); if (!e.selloOk) av.unshift('sello'); if (sims[e.key]) av.push('sim');
+    return {e, r, g, caso, fin: NU.notaContinua(r.nota, caso, EVAL), av, nombre: `${e.alumno.apellidos}, ${e.alumno.nombre}`}; });
+  const todas = rows; rows = rows.filter(x => (!sel || x.e.conv.codigo === sel) && (!q || norm(x.nombre).includes(q)) && (fl === 'todas' || (fl === 'avisos' ? x.av.length : fl === 'pend' ? x.e.caso && x.caso == null : fl === 'sincaso' ? !x.e.caso : x.r.nota < 5)));
+  const cmp = {al: (a, b) => a.nombre.localeCompare(b.nombre, locale()), test: (a, b) => a.r.nota - b.r.nota, caso: (a, b) => (a.caso ?? -1) - (b.caso ?? -1), fin: (a, b) => (a.fin.nota ?? -1) - (b.fin.nota ?? -1), ms: (a, b) => a.e.ms - b.e.ms}[ORD.col];
+  rows.sort((a, b) => cmp(a, b) * ORD.dir || a.nombre.localeCompare(b.nombre));
+  return {rows, todas, pares};
+}
+function pintaLote() {
+  const cods = [...new Set([...PROF.convs.map(c => c.cod), ...PROF.evals.map(e => e.conv.codigo)])], c0 = $('evalC').value, f0 = $('evalF').value;
+  $('evalC').innerHTML = `<option value="">${esc(t('Todas'))}</option>` + cods.map(c => { const cv = PROF.convs.find(x => x.cod === c); return `<option value="${esc(c)}">${esc(cv && cv.tit ? cv.tit + ' · ' : '')}${esc(c)}</option>`; }).join(''); $('evalC').value = cods.includes(c0) ? c0 : '';
+  $('evalF').innerHTML = FILTROS.map(([k, l]) => `<option value="${k}">${esc(t(l))}</option>`).join(''); $('evalF').value = f0 || 'todas';
+  const {rows, pares} = filasEval(); LISTA = rows.map(x => x.e.key);
+  const nota = x => x.r.nota, st = NU.estadistica(rows.map(nota)), stF = NU.estadistica(rows.map(x => x.fin.nota)), conCaso = rows.filter(x => x.e.caso).length, evaluados = rows.filter(x => x.caso != null).length, max = Math.max(1, ...st.hist);
+  $('evalStats').innerHTML = !PROF.evals.length ? `<h3>${esc(t('Resumen'))}</h3><p class="empty">${esc(t('Aún no has cargado ninguna entrega.'))}</p>` : `<h3>${esc(t('Resumen'))} ${PROF.demo ? `<span class="fa-chip aviso">${esc(t('Clase SIMULADA: no son estudiantes reales'))}</span>` : ''}</h3>
+    <div class="fa-stats"><div><b>${rows.length}</b><span>${esc(t('entregas'))}</span></div><div><b>${fmt2(st.media)}</b><span>${esc(t('media del test'))}</span></div><div><b>${fmt2(st.mediana)}</b><span>${esc(t('mediana'))}</span></div><div><b>${st.n ? Math.round(st.aprobados * 100) + ' %' : '—'}</b><span>${esc(t('con test ≥ 5'))}</span></div></div>
+    <p class="help">${esc(t('{0} con caso práctico adjunto · {1} ya evaluados con rúbrica o nota manual · nota final media: {2}', conCaso, evaluados, fmt2(stF.media)))}</p>
+    <div class="fa-hist" role="img" aria-label="${esc(t('Histograma de las notas del test: {0}', st.hist.map((v, i) => `${i}-${i + 1}: ${v}`).join(', ')))}">${st.hist.map((v, i) => `<span><i style="height:${Math.round(v / max * 100)}%"></i><small>${v || ''}</small><b>${i}–${i + 1}</b></span>`).join('')}</div>`;
+  const th = (c, l) => `<th aria-sort="${ORD.col === c ? (ORD.dir > 0 ? 'ascending' : 'descending') : 'none'}"><button type="button" class="fa-th" data-ord="${c}">${esc(t(l))}${ORD.col === c ? (ORD.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`;
+  $('evalTabla').innerHTML = rows.length ? `<div class="table-wrap fa-tw" tabindex="0" role="region" aria-label="${esc(t('Entregas'))}"><table><thead><tr>${th('al', 'Alumno')}${th('test', 'Test')}<th>${esc(t('C / I / B'))}</th>${th('caso', 'Caso')}${th('fin', 'Final')}${th('ms', 'Tiempo')}<th>${esc(t('Avisos'))}</th><th></th></tr></thead><tbody>
+    ${rows.map(x => { const est = x.fin.estado; return `<tr class="${x.av.length ? 'fa-rev' : ''}"><td><b>${esc(x.nombre)}</b><br><small class="muted">${esc([x.e.alumno.grupo, x.e.alumno.id].filter(Boolean).join(' · ') || '—')}</small></td><td><b>${fmt2(x.r.nota)}</b></td><td>${x.r.c} / ${x.r.i} / ${x.r.b}</td>
+      <td>${x.e.caso ? (x.caso == null ? `<span class="fa-chip aviso">${esc(t('pendiente'))}</span>` : fmt2(x.caso)) : '—'}</td><td>${est === 'ok' ? `<b>${fmt2(x.fin.nota)}</b>` : `<span class="muted">${esc(est === 'test_bajo' ? t('test < 5') : est === 'falta_caso' ? t('falta el caso') : '—')}</span>`}</td><td>${esc(mmss(x.e.ms / 1000))}</td>
+      <td>${x.av.map(a => `<span class="fa-chip aviso" title="${esc(t(AV_TXT[a]))}">${esc(a === 'sello' ? t('modificado') : a === 'rapido' ? t('muy rápido') : a === 'patron' ? t('patrón') : a === 'sim' ? t('errores coincidentes') : t('banco ajeno'))}</span>`).join(' ') || '—'}</td>
+      <td><button class="btn btn-ghost btn-sm" type="button" data-ev="${esc(x.e.key)}">${esc(t('Evaluar'))}</button></td></tr>`; }).join('')}</tbody></table></div>` : `<p class="empty">${esc(PROF.evals.length ? t('Ninguna entrega coincide con el filtro.') : t('Carga ficheros o prueba con una clase simulada.'))}</p>`;
+  const nm = k => { const e = PROF.evals.find(x => x.key === k); return e ? `${e.alumno.apellidos}, ${e.alumno.nombre}` : k; };
+  $('evalSim').innerHTML = `<h3>${esc(t('Coincidencia de errores entre entregas'))}</h3><p class="help">${esc(t('Mira solo las preguntas que dos personas fallaron a la vez y cuenta cuántas veces eligieron el mismo distractor. Es una señal estadística para revisar con calma, no una prueba de copia: también puede deberse a un distractor muy atractivo o a haber estudiado juntos.'))}</p>` + (pares.length ? `<ul class="fa-ul">${pares.map(p => `<li>${esc(nm(p.a))} ↔ ${esc(nm(p.b))}: ${esc(t('{0} de {1} errores compartidos con la misma opción (probabilidad por azar {2})', p.m, p.n, p.p < 1e-4 ? '< 0,0001' : p.p.toLocaleString(locale(), {maximumSignificantDigits: 2})))}</li>`).join('')}</ul>` : `<p class="empty">${esc(PROF.evals.length ? t('No hay parejas con coincidencias llamativas.') : '—')}</p>`);
+}
+$('evalQ').addEventListener('input', pintaLote); $('evalF').addEventListener('change', pintaLote); $('evalC').addEventListener('change', pintaLote);
+$('evalTabla').addEventListener('click', e => {
+  const o = e.target.closest('[data-ord]'); if (o) { ORD = ORD.col === o.dataset.ord ? {col: ORD.col, dir: -ORD.dir} : {col: o.dataset.ord, dir: 1}; pintaLote(); $('evalTabla').querySelector(`[data-ord="${ORD.col}"]`)?.focus(); return; }
+  const b = e.target.closest('[data-ev]'); if (b) abreAlu(b.dataset.ev);
+});
+$('btnEvalLimpia').onclick = async () => { if (!PROF.evals.length) return; if (Date.now() - _olv > 4000) { _olv = Date.now(); $('evalEstado').textContent = t('Pulsa otra vez en 4 segundos para quitar todas las entregas y sus notas.'); return; } PROF.evals = []; PROF.gr = {}; PROF.demo = false; $('evalLog').innerHTML = ''; $('evalEstado').textContent = ''; await guardaProfYa(); pintaLote(); };
+
+/* ── una entrega: respuestas, caso con rúbrica y nota final; navegar por la lista en curso ── */
+const getE = k => PROF.evals.find(x => x.key === k);
+function abreAlu(key) { POS = Math.max(0, LISTA.indexOf(key)); pintaAlu(); $('mAlu').classList.add('on'); $('aluCuerpo').querySelector('h3')?.focus(); }
+function pintaAlu() {
+  const key = LISTA[POS], e = getE(key); if (!e) { $('mAlu').classList.remove('on'); return; }
+  const cf = NU.parseConv(e.conv.codigo) || {k: 4}, r = NU.corrigeEval(e, ITEMS, cf.k), g = PROF.gr[key] || {}, rub = g.rub || {}, av = NU.avisosEval(r, e.ms);
+  $('aluPos').textContent = t('{0} de {1}', POS + 1, LISTA.length); $('aluPrev').disabled = POS === 0; $('aluNext').disabled = POS === LISTA.length - 1;
+  const d = e.caso ? datosCodigo(e.caso.txt) : null;
+  $('aluCuerpo').innerHTML = `<h3 tabindex="-1">${esc(e.alumno.apellidos)}, ${esc(e.alumno.nombre)} ${PROF.demo ? `<span class="fa-chip aviso">${esc(t('simulado'))}</span>` : ''}</h3>
+    <p class="help">${esc([e.alumno.grupo, e.alumno.id].filter(Boolean).join(' · '))} · ${esc(t('entregado el {0}', fecha(e.fin)))} · <code class="fa-code">${esc(e.conv.codigo)}</code> · ${esc(t('sello {0}', sello4(e.sello)))} ${e.selloOk ? '✓' : `<span class="fa-chip error">${esc(t(AV_TXT.sello))}</span>`}</p>
+    ${av.map(a => `<p class="aviso">${esc(t(AV_TXT[a]))}</p>`).join('')}
+    <h4 class="fa-h3">${esc(t('Test'))}</h4><div class="fa-stats"><div><b>${r.c}</b><span>${esc(t('correctas'))}</span></div><div><b>${r.i}</b><span>${esc(t('incorrectas'))}</span></div><div><b>${r.b}</b><span>${esc(t('en blanco'))}</span></div><div class="fa-nota"><b>${fmt2(r.nota)}</b><span>${esc(t('nota sobre 10'))}</span></div></div>
+    <p class="fa-formula"><code class="fa-code">((${r.c} − ${r.i} / ${cf.k}) / ${r.n}) · 10 = ${fmt2(r.nota)}</code></p>
+    <details class="fa-exp"><summary>${esc(t('Ver las {0} respuestas', r.filas.length))}</summary><div class="table-wrap"><table><thead><tr><th>#</th><th>${esc(t('Pregunta'))}</th><th>${esc(t('Respondió'))}</th><th>${esc(t('Seguridad'))}</th><th>${esc(t('Tiempo'))}</th></tr></thead><tbody>
+      ${r.filas.map((q, j) => { const x = txOf(itemPorId(q.id)); return `<tr class="${q.o != null && !q.ok ? 'fa-rev' : ''}"><td>${j + 1}${q.fl ? ' ⚑' : ''}</td><td><span class="fa-qs">${esc(x[0])}</span><br><small class="muted">${esc(t('Correcta: {0}', x[1 + q.c]))}</small></td><td>${q.o == null ? '—' : (q.ok ? '✓ ' : '✗ ') + esc(x[1 + q.o])}</td><td>${esc(q.cf ? t(({seguro: 'Seguro', dudo: 'Dudo', azar: 'Lo adivino'})[q.cf] || q.cf) : '—')}</td><td>${esc(mmss(q.ms / 1000))}</td></tr>`; }).join('')}</tbody></table></div></details>
+    <h4 class="fa-h3" style="margin-top:18px">${esc(t('Caso práctico'))}</h4>
+    ${e.caso ? `<p><b>${esc(e.caso.tit || t('Sin título'))}</b> · <span class="fa-chip">${esc(t('{0} palabras', nf(d.palabras)))}</span> <span class="fa-chip">${esc(t('{0} citas en el texto', d.citas))}</span> <span class="fa-chip">${esc(d.seccion ? t('{0} referencias en la bibliografía', d.refs) : t('Sin apartado de bibliografía'))}</span> <span class="fa-chip">${esc(t('{0} DOI', d.doi))}</span></p>
+      <details class="fa-exp"><summary>${esc(t('Leer el texto del caso'))}</summary><pre class="fa-pre">${esc(e.caso.txt)}</pre></details>
+      <p class="help">${esc(t('Rúbrica con los ocho criterios de la guía (0–10). La guía no da pesos: por defecto valen todos igual; puedes cambiarlos abajo.'))}</p>
+      <div class="fa-rub">${EVAL.criterios.map(c => `<div class="fa-rub-r"><label for="rb_${c.id}"><b>${c.id}</b> ${esc(critNombre(c.id))}</label><input type="range" id="rb_${c.id}" min="0" max="10" step="0.5" value="${rub[c.id] ?? 0}" data-rub="${c.id}" ${rub[c.id] == null ? 'class="vacio"' : ''}><input type="number" min="0" max="10" step="0.5" value="${rub[c.id] ?? ''}" data-rubn="${c.id}" aria-label="${esc(t('Nota de {0}', c.id))}" placeholder="—"></div>`).join('')}</div>
+      <details class="fa-exp"><summary>${esc(t('Pesos de los criterios'))}</summary><div class="fa-pesos">${EVAL.criterios.map(c => `<label>${c.id} <input type="number" min="0" max="10" step="0.5" value="${PROF.pesos[c.id] ?? 1}" data-peso="${c.id}"></label>`).join('')}</div></details>
+      <div class="actions"><button class="btn btn-ghost btn-sm" id="aluIA" type="button">${ico('sparkles')}<span>${esc(g.fb ? t('Repetir el borrador con IA') : t('Borrador de comentarios con IA'))}</span></button></div><p class="help" id="aluIAest" role="status"></p><div id="aluFb">${fbHtml(g.fb, e)}</div>` : `<p class="empty">${esc(t('Esta entrega no incluye caso práctico.'))}</p>`}
+    <div class="field"><label for="aluCom">${esc(t('Comentario para el alumno'))}</label><textarea id="aluCom" rows="4">${esc(g.com || '')}</textarea></div>
+    <div class="grid2"><div class="field"><label for="aluOv">${esc(t('Nota del caso fijada a mano (opcional, 0-10)'))}</label><input type="number" id="aluOv" min="0" max="10" step="0.01" value="${g.ov ?? ''}"></div><div id="aluNota" aria-live="polite"></div></div>`;
+  notaAlu();
+}
+function notaAlu() {
+  const key = LISTA[POS], e = getE(key); if (!e || !$('aluNota')) return; const cf = NU.parseConv(e.conv.codigo) || {k: 4}, r = NU.corrigeEval(e, ITEMS, cf.k), g = PROF.gr[key] || {};
+  const rubN = NU.notaCaso(g.rub, PROF.pesos), caso = g.ov != null && g.ov !== '' ? +g.ov : rubN, fin = NU.notaContinua(r.nota, caso, EVAL);
+  $('aluNota').innerHTML = `<p style="margin-top:28px"><span class="fa-chip">${esc(t('Caso por rúbrica: {0}', fmt2(rubN)))}</span> <span class="fa-chip ${fin.estado === 'ok' ? 'ok' : 'aviso'}">${esc(fin.estado === 'ok' ? t('Nota final (70 % test + 30 % caso): {0}', fmt2(fin.nota)) : fin.estado === 'test_bajo' ? t('Test por debajo de 5: la guía no dice cómo queda') : t('Falta la nota del caso'))}</span></p>`;
+}
+const fbHtml = (fb, e) => !fb ? '' : `<div class="fa-val"><p><b>${esc(t('Borrador de la IA (revísalo: no es una nota)'))}</b></p><p>${esc(fb.resumen)}</p>${fb.crit.map(c => c.falta ? '' : `<p><b>${c.id}.</b> ${esc(c.fort)} ${esc(c.mej)} ${c.ev ? (c.evOk ? `<span class="help">✓ «${esc(c.ev)}»</span>` : `<span class="help">⚠ ${esc(t('cita no verificada en el texto'))}</span>`) : ''}</p>`).join('')}<div class="actions"><button class="btn btn-ghost btn-sm" id="aluCopFb" type="button">${esc(t('Copiar al comentario'))}</button></div></div>`;
+const grDe = key => PROF.gr[key] || (PROF.gr[key] = {});
+$('aluCuerpo').addEventListener('input', e => {
+  const key = LISTA[POS], tg = e.target, g = grDe(key);
+  if (tg.dataset.rub || tg.dataset.rubn) {
+    const id = tg.dataset.rub || tg.dataset.rubn, v = tg.value === '' ? null : Math.min(10, Math.max(0, +tg.value)); g.rub = {...(g.rub || {}), [id]: v};
+    const r = $('rb_' + id), n = $('aluCuerpo').querySelector(`[data-rubn="${id}"]`); if (tg.dataset.rub) { n.value = v; r.classList.remove('vacio'); } else { r.value = v ?? 0; r.classList.toggle('vacio', v == null); }
+  } else if (tg.dataset.peso) PROF.pesos[tg.dataset.peso] = Math.max(0, +tg.value || 0);
+  else if (tg.id === 'aluCom') g.com = tg.value; else if (tg.id === 'aluOv') g.ov = tg.value === '' ? null : Math.min(10, Math.max(0, +tg.value)); else return;
+  guardaProf(); notaAlu();
+});
+$('aluCuerpo').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return; const key = LISTA[POS];
+  if (b.id === 'aluCopFb') { const g = grDe(key); g.com = (g.com ? g.com + '\n\n' : '') + g.fb.resumen + '\n' + g.fb.crit.filter(c => !c.falta && (c.fort || c.mej)).map(c => `${c.id}. ${c.fort} ${c.mej}`).join('\n'); guardaProf(); $('aluCom').value = g.com; toast(t('Copiado al comentario')); }
+  else if (b.id === 'aluIA') { const est = $('aluIAest'); b.disabled = true; try { await iaEntrega(key, est); pintaAlu(); } catch (er) { est.textContent = er.message; } b.disabled = false; }
+});
+$('aluPrev').onclick = () => { if (POS > 0) { POS--; pintaAlu(); $('aluCuerpo').scrollTop = 0; $('aluCuerpo').querySelector('h3')?.focus(); } };
+$('aluNext').onclick = () => { if (POS < LISTA.length - 1) { POS++; pintaAlu(); $('aluCuerpo').querySelector('h3')?.focus(); } };
+_cierres.mAlu = () => { guardaProfYa(); if (step === 5) pintaLote(); };
+
+/* ── IA: borradores de comentarios del caso (la IA propone, el código comprueba las citas y quita las notas; el profesorado decide) ── */
+async function fbIA(txtOriginal, nombre) {
+  const {t: tx} = scrub(txtOriginal, nombre), d = datosCodigo(txtOriginal);
+  let raw = await llamaIA(PROMPT_FB(tx, d), 4000);
+  if (NU.tieneNota(JSON.stringify(raw))) raw = await llamaIA(PROMPT_FB(tx, d) + '\n\nIMPORTANTE: tu respuesta anterior incluía una nota o calificación. Repite el feedback SIN ninguna nota, puntuación ni porcentaje.', 4000);
+  return procesaFb(raw, txtOriginal);
+}
+async function iaEntrega(key, est) {
+  const e = getE(key); if (!e || !e.caso) return; if (wc(e.caso.txt) < 150) throw new Error(t('Este caso tiene menos de unas 150 palabras: no se comenta'));
+  if (!pideClave()) throw new Error(t('Pega tu clave de IA para continuar')); const nm = `${e.alumno.nombre} ${e.alumno.apellidos}`, {t: tx, n} = scrub(e.caso.txt, nm); if (!(await pideEnvio(tx, n))) throw new Error('');
+  est.innerHTML = '<span class="spin"></span> ' + esc(t('Leyendo el caso…')); grDe(key).fb = await fbIA(e.caso.txt, nm); await guardaProfYa(); est.textContent = '';
+}
+$('btnEvalIA').onclick = async () => {
+  if (busy) return; const st = $('evalEstado');
+  const pend = PROF.evals.filter(e => LISTA.includes(e.key) && e.caso && wc(e.caso.txt) >= 150 && !(PROF.gr[e.key] || {}).fb);
+  if (!pend.length) return toast(t('No hay casos pendientes de borrador entre las entregas que ves'));
+  if (!pideClave()) return; const todo = pend.map(e => scrub(e.caso.txt, `${e.alumno.nombre} ${e.alumno.apellidos}`)); if (!(await pideEnvio(todo.map(x => x.t).join('\n\n———\n\n'), todo.reduce((s, x) => s + x.n, 0)))) return;
+  busy = true; IA_PARAR = false; $('btnEvalIA').disabled = true; let hechos = 0;
+  try { for (const e of pend) { if (IA_PARAR) break; st.innerHTML = `<span class="spin"></span> ${esc(t('Comentando {0} de {1}…', hechos + 1, pend.length))} <button class="btn btn-ghost btn-sm" type="button" id="iaParar">${esc(t('Parar'))}</button>`; $('iaParar').onclick = () => { IA_PARAR = true; };
+      grDe(e.key).fb = await fbIA(e.caso.txt, `${e.alumno.nombre} ${e.alumno.apellidos}`); hechos++; await guardaProfYa(); }
+    st.textContent = t('{0} borradores listos: ábrelos desde «Evaluar». Son borradores, no notas.', hechos); }
+  catch (er) { st.textContent = `${er.message} (${t('{0} borradores guardados', hechos)})`; toast(er.message, 8000); }
+  finally { busy = false; $('btnEvalIA').disabled = false; pintaLote(); }
+};
+
+/* ── exportaciones: notas en CSV e informes individuales en ZIP de Word ── */
+$('btnEvalCsv').onclick = () => {
+  const {rows} = filasEval(); if (!rows.length) return toast(t('No hay entregas que exportar'));
+  const n = x => x == null ? '' : fmt2(x);
+  dl(`notas_${CURSO.codigo}.csv`, csvDe([t('apellidos'), t('nombre'), t('grupo'), t('identificador'), t('convocatoria'), t('correctas'), t('incorrectas'), t('en blanco'), t('nota test'), t('nota caso'), t('nota final'), t('estado'), t('avisos'), t('entregado')],
+    rows.map(x => [x.e.alumno.apellidos, x.e.alumno.nombre, x.e.alumno.grupo, x.e.alumno.id, x.e.conv.codigo, x.r.c, x.r.i, x.r.b, n(x.r.nota), n(x.caso), n(x.fin.nota), x.fin.estado, x.av.map(a => t(AV_TXT[a])).join(' | '), fecha(x.e.fin)])), 'text/csv;charset=utf-8');
+};
+function informeMd(x) {
+  const e = x.e, cf = NU.parseConv(e.conv.codigo) || {k: 4}, c1 = s => String(s).replace(/\|/g, '/').replace(/\n/g, ' ');
+  let m = `## ${t('Test')}\n- ${t('Correctas: {0} · incorrectas: {1} · en blanco: {2}', x.r.c, x.r.i, x.r.b)}\n- ${t('Fórmula de la guía: ((correctas − incorrectas / {0}) / preguntas) · 10 = {1}', cf.k, fmt2(x.r.nota))}\n\n| # | ${t('Pregunta')} | ${t('Tu respuesta')} | ${t('Correcta')} | |\n|---|---|---|---|---|\n`;
+  x.r.filas.forEach((q, j) => { const tx = txOf(itemPorId(q.id)); m += `| ${j + 1} | ${c1(tx[0]).slice(0, 110)} | ${q.o == null ? '—' : c1(tx[1 + q.o]).slice(0, 70)} | ${c1(tx[1 + q.c]).slice(0, 70)} | ${q.o == null ? '—' : q.ok ? '✓' : '✗'} |\n`; });
+  if (e.caso) { const rb = (x.g.rub || {}); m += `\n## ${t('Caso práctico')}\n` + EVAL.criterios.map(c => `- ${c.id}. ${critNombre(c.id)}: ${rb[c.id] == null ? '—' : fmt2(rb[c.id])}`).join('\n') + `\n- ${t('Nota del caso')}: ${fmt2(x.caso)}\n`; }
+  if (x.g.com) m += `\n## ${t('Comentario del profesorado')}\n${x.g.com}\n`;
+  if (x.fin.estado === 'ok') m += `\n## ${t('Nota final')}\n**${fmt2(x.fin.nota)}** (${t('70 % test + 30 % caso')})\n`;
+  return m;
+}
+$('btnEvalZip').onclick = async () => {
+  const {rows} = filasEval(); if (!rows.length) return toast(t('No hay entregas que exportar')); const st = $('evalEstado'), fich = {};
+  try { let i = 0; for (const x of rows) { st.innerHTML = '<span class="spin"></span> ' + esc(t('Escribiendo informes ({0} de {1})…', ++i, rows.length));
+      fich[`informe_${slugN(x.e.alumno.apellidos)}_${slugN(x.e.alumno.nombre)}.docx`] = await wordDeMarkdown(informeMd(x), {titulo: `${x.e.alumno.nombre} ${x.e.alumno.apellidos}`, subtitulo: `${CURSO.codigo} ${CURSO.nombre[LANG] || CURSO.nombre.es} · ${x.e.conv.codigo}`, pie: t('Informe orientativo generado con {0}: la calificación definitiva la fija el profesorado.', APP_NAME)}); }
+    dl(`informes_${CURSO.codigo}.zip`, await zipDe(fich), 'application/zip'); st.textContent = t('{0} informes en el ZIP', rows.length); }
+  catch (er) { st.textContent = er.message; }
+};
+
+/* ── clase simulada para probar el panel sin datos reales ── */
+$('btnEvalEj').onclick = async () => {
+  const R = NU.mulberry32(8059), gauss = () => Math.sqrt(-2 * Math.log(R() + 1e-12)) * Math.cos(2 * Math.PI * R()), conf = NU.parseConv(NU.codigoConv({N: 18, k: 4, units: [1, 2, 3, 4, 5, 6, 7, 8, 9], rev: true, seed: 'DEMO'}));
+  const ej = EJ_CASO[LANG] || EJ_CASO.es, evals = []; let base = Date.now() - 3600e3;
+  for (let s = 0; s < 24; s++) {
+    const al = {apellidos: 'Simulado', nombre: 'Alumno ' + String(s + 1).padStart(2, '0'), grupo: s % 2 ? 'B' : 'A', id: 'SIM' + String(s + 1).padStart(3, '0')}, ids = NU.examenIds(ITEMS, conf, evaClave(al)), th = gauss() * 1.1 + 0.4;
+    let resp = ids.map(id => { const it = itemPorId(id), ok = R() < NU.sigm(th - NU.dif(it) * 1.2), mal = [0, 1, 2, 3].filter(j => j !== it.c), o = R() < 0.07 ? null : ok ? it.c : mal[Math.floor(R() * 3)]; return {i: id, o, cf: o == null ? '' : ok ? 'seguro' : 'dudo', ms: Math.round(25000 + R() * 60000), fl: 0}; });
+    if (s === 6) { const prev = Object.fromEntries(evals[5].resp.map(r => [r.i, r])); resp = ids.map(id => ({...prev[id], ms: Math.round(30000 + R() * 30000)})); }   // copia de la entrega anterior
+    if (s === 8) resp = resp.map(r => ({...r, ms: 1200})); if (s === 9) resp = resp.map(r => ({...r, o: 0, cf: 'azar'}));
+    const f = {formato: FORMATO_EVAL, app: APP_NAME, curso: CURSO.codigo, conv: {codigo: conf.codigo}, alumno: al, ids, resp, ini: base, fin: base + 25 * 60000, ms: resp.reduce((a, r) => a + r.ms, 0), lang: LANG, caso: s < 6 ? {tit: ej.tit + ' (' + (s + 1) + ')', txt: ej.txt} : null}; base += 90000;
+    f.sello = await sha256(canon(f)); const v = await validaEval(JSON.parse(JSON.stringify(f)), `evaluacion_simulado_alumno_${s + 1}.json`); evals.push(v.e);
+  }
+  PROF.evals = evals; PROF.gr = {}; PROF.demo = true; await guardaProfYa(); $('evalLog').innerHTML = ''; pintaLote(); toast(t('Clase simulada cargada: no son estudiantes reales'));
+};
+document.addEventListener('keydown', e => { if (PROF && step === 5 && $('mAlu').classList.contains('on') && e.altKey && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { (e.key === 'ArrowRight' ? $('aluNext') : $('aluPrev')).click(); e.preventDefault(); } });
+
+/* analítica de las preguntas: las entregas de evaluación también cuentan (primera respuesta de cada persona a cada pregunta) */
+const evalComoEventos = () => (PROF ? PROF.evals : []).map(e => ({seud: e.key, ev: e.resp.map(r => { const it = itemPorId(r.i); return it ? {i: r.i, u: it.u, o: r.o, c: r.o != null && r.o === it.c ? 1 : 0, cf: r.cf, d: 0} : null; }).filter(Boolean)}));
+
 /* ══ CiberdelincuencIA · interfaz. Lógica pura en nucleo.js (NU); currículo en curriculum.js. ══ */
 const STEPS = ['Inicio', 'Practicar', 'Simulacro', 'Caso práctico', 'Progreso'];
-const HUBS = ['Profesorado'];
+const HUBS = ['Profesorado', 'Evaluación'];
 const NAV = [['Empezar a practicar', 'La práctica no necesita clave de IA.'], ['Siguiente: simulacro', 'Responde, indica tu seguridad y sigue con la siguiente.'], ['Siguiente: caso práctico', 'Corrige el simulacro para ver tu nota con la fórmula de la guía.'], ['Siguiente: progreso', 'Si aún no tienes tu caso, prueba con el ejemplo.'], ['Volver al inicio', 'Tu progreso se guarda en este navegador.']];
-const RENDER = {0: pintaInicio, 1: pintaPractica, 2: pintaSimulacro, 3: pintaCaso, 4: pintaProgreso, 5: pintaProf};
+const RENDER = {0: pintaInicio, 1: pintaPractica, 2: pintaSimulacro, 3: pintaCaso, 4: pintaProgreso, 5: pintaProf, 6: pintaEval};
 const GLOS = [
   ['¿Qué es?', 'El sistema de práctica de la asignatura 8059 Cibercrimen y Ciberseguridad (UMH), construido a partir de su Guía Docente 2026-2027. No sustituye a las clases, a la bibliografía ni a la corrección del profesorado.'],
   ['Las preguntas', 'Hay 36 preguntas propias (4 por unidad), redactadas para esta app y pendientes de revisión por el profesorado de la asignatura. No son preguntas de examen. Si detectas un error, coméntalo en clase.'],
@@ -2418,6 +3476,7 @@ const GLOS = [
   ['Privacidad', 'Todo se guarda en este navegador. Solo sale hacia tu proveedor de IA el texto que tú decides enviar (caso práctico, respuestas de defensa o apuntes), con correos, teléfonos y DNI enmascarados, y antes del primer envío ves la muestra. La práctica y el simulacro no envían nada.'],
   ['Tu clave de IA', 'Solo hace falta para el caso práctico y para crear preguntas desde tus apuntes. Funciona con OpenAI, Google Gemini o Anthropic Claude; la clave se guarda solo en este navegador y cada persona paga su propio uso.'],
   ['Investigar con la app', 'El fichero anónimo de respuestas y el panel del profesorado sirven para mejorar las preguntas. Usarlos para publicar resultados exige la aprobación previa del comité de ética de investigación de la universidad, consentimiento informado y cumplir el RGPD.'],
+  ['Evaluación y panel del profesorado', 'Con el código de una convocatoria haces la prueba y se genera un fichero con tu nombre que entregas al profesorado: contiene tus respuestas, tu seguridad y el tiempo por pregunta, y opcionalmente tu caso práctico. El profesorado entra en su panel con una contraseña, carga todos los ficheros a la vez y los corrige con la fórmula de la guía; sus datos se guardan cifrados en su navegador. Esta app no tiene servidor: sirve para evaluación formativa o de bajo riesgo; para una prueba con consecuencias, usa Moodle (el panel exporta el banco).'],
   ['Accesibilidad', 'Se puede usar entero con teclado, no hay límites de tiempo y el texto tiene alto contraste. Si encuentras una barrera, avisa al profesorado.']
 ];
 const TIPO_MOTIVO = {
@@ -2429,7 +3488,7 @@ const TIPO_MOTIVO = {
 };
 const CONF = [['seguro', 'Seguro'], ['dudo', 'Dudo'], ['azar', 'Lo adivino']];
 const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F'];
-let S = {M: NU.nuevoModelo(), cur: null, filtro: [], extra: [], sim: null, caso: {tit: '', txt: '', fb: null, def: null, resp: {}, val: null, esEjemplo: false}, seud: null, prof: {files: [], demo: false}, calc: {test: null, caso: null}};
+let S = {M: NU.nuevoModelo(), cur: null, filtro: [], extra: [], sim: null, caso: {tit: '', txt: '', fb: null, def: null, resp: {}, val: null, esEjemplo: false}, seud: null, prof: {files: [], demo: false}, eva: null, calc: {test: null, caso: null}};
 let ENVIO_OK = false;
 const ahora = () => Date.now();
 const nombreU = u => { const x = UNIDADES[u - 1]; return x ? (x[LANG] || x.es) : 'U' + u; };
@@ -2775,7 +3834,7 @@ function pintaProgreso() {
   const cal = c.seguro.n >= 5 && c.dudo.n >= 5 ? (c.seguro.ok / c.seguro.n > c.dudo.ok / c.dudo.n ? t('Bien: aciertas más cuando dices estar seguro que cuando dudas. Tu sensación de seguridad es una buena guía en el examen.') : t('Atención: aciertas lo mismo o menos cuando dices estar seguro que cuando dudas. En el examen, no te fíes solo de tu sensación de seguridad.')) : t('Cuando tengas al menos 5 respuestas «Seguro» y 5 «Dudo», aquí verás si tu sensación de seguridad es fiable.');
   $('progCal').innerHTML = `<h3>${esc(t('¿Aciertas cuando dices estar seguro?'))}</h3><div class="table-wrap"><table><thead><tr><th>${esc(t('Seguridad'))}</th><th>${esc(t('Respuestas'))}</th><th>${esc(t('Aciertos'))}</th></tr></thead><tbody>${fila('seguro', 'Seguro')}${fila('dudo', 'Dudo')}${fila('azar', 'Lo adivino')}${fila('blanco', 'En blanco')}</tbody></table></div><p class="help">${esc(cal)}</p>`;
 }
-$('btnBackup').onclick = () => dl('ciberdelincuencia_copia.json', JSON.stringify({formato: 'ciberdelincuencia/copia/1', fecha: new Date().toISOString(), estado: {...S, gen: undefined}}, null, 1), 'application/json');
+$('btnBackup').onclick = () => dl('ciberdelincuencia_copia.json', JSON.stringify({formato: 'ciberdelincuencia/copia/1', fecha: new Date().toISOString(), estado: {...S, gen: undefined, profAuth: undefined, profSeal: undefined, eva: undefined}}, null, 1), 'application/json');
 $('impBackup').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try { const j = JSON.parse(await f.text()); if (j.formato !== 'ciberdelincuencia/copia/1' || !j.estado || !j.estado.M) throw new Error(); S = {...S, ...j.estado}; await guardaYa(); go(step); toast(t('Copia recuperada')); }
@@ -2797,12 +3856,12 @@ $('btnAnon').onclick = () => {
 
 /* ── 5 · profesorado ── */
 const AVISO_TXT = {muy_dificil: 'muy difícil (menos del 30 % de aciertos)', muy_facil: 'muy fácil (más del 95 % de aciertos)', discrimina_poco: 'discrimina poco (correlación con el resto < 0,2)'};
-function pintaProf() {
-  const P = S.prof, n = P.files.length;
-  $('profInfo').textContent = n ? t('{0} ficheros de estudiantes cargados ({1} respuestas).', n, P.files.reduce((s, f) => s + (f.ev || []).length, 0)) + (P.demo ? ' ' + t('Son datos SIMULADOS para probar el panel: no proceden de estudiantes reales.') : '') : t('Aún no hay ficheros. Cada estudiante los descarga en «Progreso → Descargar mis respuestas anónimas».');
+function pintaAnal() {
+  const P = S.prof, ev = evalComoEventos(), todos = [...P.files, ...ev], n = todos.length;
+  $('profInfo').textContent = n ? t('{0} ficheros de estudiantes cargados ({1} respuestas).', n, todos.reduce((s, f) => s + (f.ev || []).length, 0)) + (P.demo ? ' ' + t('Son datos SIMULADOS para probar el panel: no proceden de estudiantes reales.') : '') : t('Aún no hay ficheros. Cada estudiante los descarga en «Progreso → Descargar mis respuestas anónimas».');
   if (!n) { $('profTabla').innerHTML = `<h3>${esc(t('Analítica de las preguntas'))}</h3><p class="empty">${esc(t('Carga ficheros o prueba con datos simulados.'))}</p>`; }
   else {
-    const A = NU.analitica(P.files, ITEMS), r2 = x => x == null ? '—' : x.toLocaleString(locale(), {maximumFractionDigits: 2});
+    const A = NU.analitica(todos, ITEMS), r2 = x => x == null ? '—' : x.toLocaleString(locale(), {maximumFractionDigits: 2});
     const porU = UNIDADES.map(x => { const v = ITEMS.filter(i => i.u === x.u).map(i => A.items[i.id]).filter(a => a.n); return {u: x.u, p: v.length ? v.reduce((s, a) => s + a.p, 0) / v.length : null}; });
     $('profTabla').innerHTML = `<h3>${esc(t('Analítica de las preguntas'))}</h3><p class="help">${esc(t('Primera respuesta de cada estudiante a cada pregunta. La discriminación (correlación del ítem con el resto) solo se calcula con 5 o más respuestas y los distractores, con 10 o más. Son señales para revisar, no veredictos.'))}</p>
       <div class="fa-umed">${porU.map(x => `<span class="fa-chip ${x.p == null ? '' : x.p < 0.5 ? 'aviso' : 'ok'}">U${x.u}: ${x.p == null ? '—' : pct(x.p) + ' %'}</span>`).join(' ')}</div>
@@ -2813,16 +3872,14 @@ function pintaProf() {
           <td><div class="fa-dis" aria-label="${esc(t('Opciones elegidas'))}">${a.dis.map((v, j) => `<span class="${j === it.c ? 'ok' : ''}" title="${esc(x[1 + j])}"><i style="height:${Math.round(v / tot * 100)}%"></i><b>${LETRAS[j]}${j === it.c ? '✓' : ''}</b><small>${v}</small></span>`).join('')}</div></td>
           <td>${av.length ? av.map(s => `<span class="fa-chip aviso">${esc(s)}</span>`).join(' ') : '—'}</td></tr>`; }).join('')}</tbody></table></div>`;
   }
-  const notas = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
-  $('profGuia').innerHTML = `<h3>${esc(t('Qué propone revisar el análisis de la guía docente'))}</h3><ul class="fa-ul">${notas.map(k => `<li>${esc(t('guia.' + k))}</li>`).join('')}</ul>`;
 }
 $('impAlu').onchange = async e => {
   const fs = [...e.target.files]; e.target.value = ''; let ok = 0, mal = 0, rep = 0;
   if (S.prof.demo) { S.prof = {files: [], demo: false}; }
   for (const f of fs) { try { const j = JSON.parse(await f.text()); if (j.formato !== 'ciberdelincuencia/eventos/1' || !Array.isArray(j.ev)) throw 0; if (S.prof.files.some(x => x.seud === j.seud)) { rep++; continue; } S.prof.files.push({seud: String(j.seud || uid('E-')), ev: j.ev.map(x => ({i: String(x.i), u: +x.u, o: x.o == null ? null : +x.o, c: x.c ? 1 : 0, cf: String(x.cf || ''), d: +x.d || 0}))}); ok++; } catch { mal++; } }
-  await guardaYa(); pintaProf(); toast(t('{0} añadidos · {1} repetidos · {2} no válidos', ok, rep, mal), 6000);
+  await guardaYa(); pintaAnal(); toast(t('{0} añadidos · {1} repetidos · {2} no válidos', ok, rep, mal), 6000);
 };
-$('btnProfLimpia').onclick = async () => { S.prof = {files: [], demo: false}; await guardaYa(); pintaProf(); };
+$('btnProfLimpia').onclick = async () => { S.prof = {files: [], demo: false}; await guardaYa(); pintaAnal(); };
 /* datos simulados: 40 estudiantes con un modelo logístico; u3-2 se responde al azar y una opción de u5-2 no la elige nadie, para ver los avisos */
 $('btnProfEj').onclick = async () => {
   const R = NU.mulberry32(2026), gauss = () => Math.sqrt(-2 * Math.log(R() + 1e-12)) * Math.cos(2 * Math.PI * R());
@@ -2834,7 +3891,7 @@ $('btnProfEj').onclick = async () => {
       ev.push({i: it.id, u: it.u, o, c: ok ? 1 : 0, cf: ok ? 'seguro' : 'dudo', d: Math.floor(d / 4)}); });
     files.push({seud: 'SIM-' + String(s + 1).padStart(2, '0'), ev});
   }
-  S.prof = {files, demo: true}; await guardaYa(); pintaProf(); toast(t('Datos simulados cargados: no son de estudiantes reales'));
+  S.prof = {files, demo: true}; await guardaYa(); pintaAnal(); toast(t('Datos simulados cargados: no son de estudiantes reales'));
 };
 const expK = () => Math.min(6, Math.max(2, +$('expK').value || 4));
 $('btnXml').onclick = () => { const l = $('expLang').value; dl(`banco_8059_${l}.xml`, NU.aMoodleXml(ITEMS, l, nombreUlang(l), expK()), 'application/xml'); };
@@ -2844,7 +3901,8 @@ $('btnCsvBanco').onclick = () => { const l = $('expLang').value; dl(`banco_8059_
 /* ── arranque ── */
 (async () => {
   const p = await cargaEstado(); if (p) S = {...S, ...p, caso: {...S.caso, ...(p.caso || {})}, prof: {...S.prof, ...(p.prof || {})}, calc: {...S.calc, ...(p.calc || {})}};
-  iniciaUI(); if (S.caso.esEjemplo) aplicaEjemploCaso(); go(0);
+  iniciaUI(); if (S.caso.esEjemplo) aplicaEjemploCaso();
+  const qc = new URLSearchParams(location.search).get('conv'); if (qc) { evDeCodigo(qc); go(6); } else go(0);
 })();
 
 </script>
