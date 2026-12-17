@@ -99,19 +99,19 @@ Todo el contenido de la asignatura está en un bloque de datos al principio del 
 
 ## Autoría
 
-Fernando Borrás Rocher (Universidad Miguel Hernández de Elche) y Fernando Miró Llinares (Universidad Miguel Hernández de Elche).
+Fernando Borrás Rocher (Universidad Miguel Hernández de Elche), Fernando Miró Llinares (Universidad Miguel Hernández de Elche), Mario Santisteban Galarza y Aiala Tejada García de Garayo (afiliación pendiente de indicar).
 
 A partir de la Guía Docente 2026-2027 de la asignatura 8059 Cibercrimen y Ciberseguridad (Grado en Seguridad Pública y Privada, UMH), cuyo responsable es el profesor Fernando Miró Llinares.
 
-Roles (CRediT): Fernando Borrás Rocher — conceptualización, software, metodología, validación (pruebas), redacción. Fernando Miró Llinares — recursos (asignatura y Guía Docente en la que se basa la app). Los roles pueden ajustarse en una versión posterior.
+Roles (CRediT): Fernando Borrás Rocher — conceptualización, software, metodología, validación (pruebas), redacción. Fernando Miró Llinares — recursos (asignatura y Guía Docente en la que se basa la app). Mario Santisteban Galarza y Aiala Tejada García de Garayo se incorporan como coautores en la versión 1.1.0 y aceptan publicar su aportación bajo licencia MIT; sus roles (CRediT) están por indicar. Los roles pueden ajustarse en una versión posterior.
 
-ORCID: Fernando Borrás Rocher [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573) · Fernando Miró Llinares [0000-0001-6379-5857](https://orcid.org/0000-0001-6379-5857)
+ORCID: Fernando Borrás Rocher [0000-0002-5519-4573](https://orcid.org/0000-0002-5519-4573) · Fernando Miró Llinares [0000-0001-6379-5857](https://orcid.org/0000-0001-6379-5857) · Mario Santisteban Galarza [0000-0002-6191-3044](https://orcid.org/0000-0002-6191-3044) · Aiala Tejada García de Garayo [0009-0006-1866-5889](https://orcid.org/0009-0006-1866-5889)
 
 El resto del profesorado de la asignatura puede incorporarse como coautor en una versión posterior (con su ORCID y su conformidad con la licencia), lo que genera una nueva versión del registro en Zenodo con el mismo DOI de concepto.
 
 ## Cómo citar
 
-Borrás Rocher, F. y Miró Llinares, F. (2026). *CiberdelincuencIA* (v1.0.0) [Software]. DOI: [10.5281/zenodo.23812669](https://doi.org/10.5281/zenodo.23812669)
+Borrás Rocher, F., Miró Llinares, F., Santisteban Galarza, M. y Tejada García de Garayo, A. (2026). *CiberdelincuencIA* (v1.1.0) [Software]. DOI: [10.5281/zenodo.23812669](https://doi.org/10.5281/zenodo.23812669)
 
 ## Licencia
 
